@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/TestResults/
+.git
+.github
+.gitignore
+**/.env
+**/.env.*
+**/*.user
+**/*.pfx
+**/*.key
+**/*.pem
+README.md

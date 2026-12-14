@@ -1,0 +1,26 @@
+services:
+  api:
+    image: ${DEPLOY_IMAGE:?DEPLOY_IMAGE obrigatoria}
+    container_name: hackathon-deploy-lab
+    restart: unless-stopped
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+
+    expose:
+      - "8080"
+
+    mem_limit: 256m
+    cpus: 0.50
+
+    security_opt:
+      - no-new-privileges:true
+
+    networks:
+      - hackathon-network
+
+networks:
+  hackathon-network:
+    external: true
+    name: hackathon-network
