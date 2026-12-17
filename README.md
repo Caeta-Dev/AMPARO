@@ -1,0 +1,64 @@
+# AMPARO
+
+Nenhuma mulher precisa enfrentar a violência sozinha.
+
+Protótipo do Hackathon de Natal Papo de Dev RJ 2026 para facilitar a descoberta de serviços institucionais de apoio, com Rio de Janeiro como cidade-piloto. Projeto independente, sem operação de atendimento real.
+
+## Estado da implementação
+
+A solução `Amparo.sln` inclui os quatro projetos do backend e os dois projetos de testes. As referências seguem estas responsabilidades.
+
+- Domain permanece independente.
+- Application referencia Domain.
+- Infrastructure referencia Application e tem acesso transitivo ao Domain.
+- API referencia Application e Infrastructure.
+- UnitTests referencia Domain e Application.
+- IntegrationTests referencia API.
+
+A API oferece `GET /health` usando os health checks do ASP.NET Core. A resposta esperada é HTTP 200 com corpo `Healthy`, sem detalhes internos. O endpoint verifica somente a execução da aplicação, sem verificar catálogo, banco ou serviços externos.
+
+Os exemplos de previsão do tempo, classes vazias e testes vazios dos templates ainda existem. Não representam funcionalidades do AMPARO nem cobertura das regras de negócio.
+
+DeployLab, Dockerfile e Compose permanecem preservados. A configuração de publicação atual continua direcionada ao laboratório, sem deploy do novo backend.
+
+## Execução local
+
+Requer SDK e runtime ASP.NET Core .NET 10. Conforme o AGENTS.md, os comandos abaixo são executados manualmente pelo responsável a partir da raiz do repositório.
+
+```powershell
+dotnet build Amparo.sln
+dotnet test Amparo.sln --no-build
+dotnet run --project src/backend/Amparo.Api/Amparo.Api.csproj --no-build --launch-profile http
+```
+
+Com a API em execução, verificar em outro terminal.
+
+```powershell
+$healthResponse = Invoke-WebRequest -Uri 'http://localhost:5164/health' -UseBasicParsing -TimeoutSec 10
+if ($healthResponse.StatusCode -ne 200 -or $healthResponse.Content.Trim() -ne 'Healthy') {
+    throw 'Resposta inesperada do endpoint /health.'
+}
+'GET /health validado com HTTP 200 e corpo Healthy.'
+```
+
+Encerrar a API com Ctrl+C no terminal que executou `dotnet run`. A execução HTTP acima é local. HTTPS e hospedagem ainda precisam de validação própria.
+
+## Evidências da fundação
+
+- O responsável informou que `dotnet build Amparo.sln` compilou com sucesso após conectar os projetos.
+- A tentativa de build do Codex no sandbox falhou sem diagnóstico. A execução fora do sandbox foi recusada na aprovação.
+- O responsável apresentou a execução de `dotnet test Amparo.sln --no-build`, com dois testes aprovados, zero falhas e zero ignorados.
+- A imagem apresentada pelo responsável confirma a API iniciada em `http://localhost:5164` no ambiente Development.
+- O responsável confirmou `GET http://localhost:5164/health` com HTTP 200 e corpo `Healthy`, usando `Invoke-WebRequest` com `-UseBasicParsing`.
+- O perfil HTTP emitiu um aviso de porta HTTPS não determinada para redirecionamento. A validação local utiliza HTTP; HTTPS permanece pendente.
+- Os dois testes existentes são exemplos vazios. Mesmo que passem, não validam o endpoint ou regras de negócio.
+
+## Documentação e próximos passos
+
+- [Especificação funcional e técnica](docs/amparo-especificacao-tecnica.html)
+- [Proposta de negócio](docs/amparo-proposta-negocio.html)
+- [Instruções do projeto](AGENTS.md)
+
+O próximo incremento previsto é a jornada SOS, catálogo e motor de cobertura, com entradas fechadas, separação de dados sintéticos, fontes verificadas e lista acessível.
+
+A entrega ainda precisa de frontend, testes funcionais, validação das fontes, documentação oficial de submissão, declaração consolidada de dependências e uso de IA, pitch e validação da hospedagem HostGator. Esta fundação contou com auxílio do Codex.
