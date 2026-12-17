@@ -58,7 +58,8 @@ header{padding:25px 28px;border:1px solid var(--edge);border-left:4px solid var(
 <ol><li>Validar entradas fechadas e remover categorias duplicadas.</li><li>Selecionar somente serviços publicados, não suspensos, de nível de confirmação adequado e com abrangência compatível. Dados fictícios só em modo de demonstração separado.</li><li>Comparar interseção entre categorias declaradas de cada instituição e necessidades selecionadas.</li><li>Gerar alternativas de um ou, no máximo, três serviços e calcular a união das categorias cobertas; sem contar a mesma necessidade duas vezes. A abrangência geográfica precisa ser conhecida ou sinalizada.</li><li>Ordenar por maior cobertura, menos instituições e estabilidade de desempate (identificador). Nenhum ranqueamento de mulheres, de risco ou de locais seguros.</li><li>Retornar serviços, necessidades cobertas, lacunas e links oficiais. Exibir “confirme disponibilidade e condições com a instituição”.</li></ol>
 <h3>Exemplo fictício</h3><p>Necessidades: jurídica, psicossocial e qualificação. Serviço A cobre jurídica + psicossocial; serviço B cobre qualificação; serviço C cobre jurídica. A+B cobre 3/3; A+C cobre 2/3. O sistema explica o resultado e não confunde cobertura temática com vaga ou garantia de atendimento.</p>
 <p class="note">Para evitar dependência de IA ou APIs externas, a lógica é determinística, testável e limitada. Não usar IA para decidir urgência, avaliar vítimas ou produzir orientações individuais não verificadas.</p></section>
-<section id="arquitetura"><h2>5. Arquitetura proposta (não implementada)</h2>
+<section id="arquitetura"><h2>5. Arquitetura e estado da implementação</h2>
+<p>A fundação .NET está conectada e o endpoint /health foi validado localmente pelo responsável. O incremento de catálogo usa JSONs separados para dados públicos e sintéticos, sem banco de dados. O responsável confirmou build concluído, 42 testes aprovados sem falhas ou ignorados e consultas HTTP manuais do catálogo. HTTPS e hospedagem continuam sem validação. Angular, mapa e motor de cobertura continuam previstos. Detalhes em <a href="catalogo-inicial.md">Catálogo inicial</a>.</p>
 <pre>Usuário / browser
     │ HTTPS
     ▼
@@ -91,7 +92,7 @@ HostGator VPS — Nginx
 <tr><td>OpportunityDemo</td><td>Id, instituição sintética, categoria, município, modalidade, requisitos genéricos, status, IsSynthetic=true. Nenhuma candidatura.</td></tr>
 </tbody></table></div>
 <p><strong>Relacionamentos:</strong> Municipality 1:N Institution; Institution 1:N ServiceOffering; ServiceCategory 1:N ServiceOffering; SourceReference 1:N ServiceOffering; SupportApplicationDemo 1:N ModerationEventDemo. O diagnóstico de cobertura é resultado transitório, não uma entidade persistida.</p></section>
-<section id="api"><h2>7. Contratos HTTP candidatos</h2><p>Proposta inicial; não são endpoints já existentes. Catálogo público contém somente dados autorizados. Demo em namespace separado.</p>
+<section id="api"><h2>7. Contratos HTTP</h2><p>O endpoint /health e as rotas GET de municípios, categorias, lista e detalhe de instituições estão implementados, com testes HTTP aprovados na execução apresentada pelo responsável. As mesmas consultas existem sob /api/demo com marcação fictícia. As listas usam envelope isSynthetic, demonstrationLabel e items. O catálogo público ainda não contém instituições reais. Os demais contratos abaixo continuam candidatos para próximos incrementos.</p>
 <div class="table-wrap"><table><thead><tr><th>Método e rota</th><th>Descrição</th></tr></thead><tbody>
 <tr><td><code>GET /api/municipalities</code></td><td>Lista de municípios cobertos.</td></tr>
 <tr><td><code>GET /api/categories</code></td><td>Categorias de apoio.</td></tr>

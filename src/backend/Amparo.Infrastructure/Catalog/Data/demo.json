@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "isSynthetic": true,
+  "municipalities": [{ "id": "3304557", "name": "Rio de Janeiro", "state": "RJ" }],
+  "categories": [
+    { "id": "juridico", "label": "Apoio jurídico" },
+    { "id": "psicossocial", "label": "Apoio psicossocial" },
+    { "id": "protecao", "label": "Proteção" },
+    { "id": "assistencia-social", "label": "Assistência social" },
+    { "id": "qualificacao", "label": "Qualificação" }
+  ],
+  "institutions": [
+    {
+      "id": "demo-instituicao-a", "name": "Instituição fictícia A — demonstração",
+      "municipalityId": "3304557", "isSynthetic": true,
+      "status": "Published", "confirmation": "Confirmed", "confirmedOn": "2026-12-16",
+      "source": {
+        "title": "Modelo sintético A do AMPARO", "reference": "docs/catalogo-inicial.md",
+        "consultedOn": "2026-12-16", "license": "Conteúdo sintético elaborado para o protótipo AMPARO."
+      },
+      "offerings": [
+        { "categoryId": "juridico", "municipalityIds": ["3304557"], "modality": "InPerson" },
+        { "categoryId": "psicossocial", "municipalityIds": ["3304557"], "modality": "InPerson" }
+      ]
+    },
+    {
+      "id": "demo-instituicao-b", "name": "Instituição fictícia B — demonstração",
+      "municipalityId": "3304557", "isSynthetic": true,
+      "status": "Published", "confirmation": "Confirmed", "confirmedOn": "2026-12-16",
+      "source": {
+        "title": "Modelo sintético B do AMPARO", "reference": "docs/catalogo-inicial.md",
+        "consultedOn": "2026-12-16", "license": "Conteúdo sintético elaborado para o protótipo AMPARO."
+      },
+      "offerings": [
+        { "categoryId": "qualificacao", "municipalityIds": ["3304557"], "modality": "Remote" }
+      ]
+    },
+    {
+      "id": "demo-instituicao-c", "name": "Instituição fictícia C — demonstração",
+      "municipalityId": "3304557", "isSynthetic": true,
+      "status": "Published", "confirmation": "Confirmed", "confirmedOn": "2026-12-16",
+      "source": {
+        "title": "Modelo sintético C do AMPARO", "reference": "docs/catalogo-inicial.md",
+        "consultedOn": "2026-12-16", "license": "Conteúdo sintético elaborado para o protótipo AMPARO."
+      },
+      "offerings": [
+        { "categoryId": "juridico", "municipalityIds": ["3304557"], "modality": "Hybrid" }
+      ]
+    }
+  ]
+}

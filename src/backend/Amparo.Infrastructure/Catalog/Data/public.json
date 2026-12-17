@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "isSynthetic": false,
+  "municipalities": [{ "id": "3304557", "name": "Rio de Janeiro", "state": "RJ" }],
+  "categories": [
+    { "id": "juridico", "label": "Apoio jurídico" },
+    { "id": "psicossocial", "label": "Apoio psicossocial" },
+    { "id": "protecao", "label": "Proteção" },
+    { "id": "assistencia-social", "label": "Assistência social" },
+    { "id": "qualificacao", "label": "Qualificação" }
+  ],
+  "institutions": []
+}

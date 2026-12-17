@@ -1,6 +1,24 @@
 @Amparo.Api_HostAddress = http://localhost:5164
 
-GET {{Amparo.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+GET {{Amparo.Api_HostAddress}}/health
 
 ###
+GET {{Amparo.Api_HostAddress}}/api/municipalities
+
+###
+GET {{Amparo.Api_HostAddress}}/api/categories
+
+### Catálogo público vazio, aguardando validação das fontes
+GET {{Amparo.Api_HostAddress}}/api/institutions?municipalityId=3304557
+
+### Dado fictício — demonstração
+GET {{Amparo.Api_HostAddress}}/api/demo/institutions?municipalityId=3304557&categoryId=juridico
+
+### Dado fictício — demonstração
+GET {{Amparo.Api_HostAddress}}/api/demo/institutions/demo-instituicao-a
+
+### Deve retornar 404 no catálogo público
+GET {{Amparo.Api_HostAddress}}/api/institutions/demo-instituicao-a
+
+### Deve retornar 400
+GET {{Amparo.Api_HostAddress}}/api/demo/institutions?categoryId=invalida

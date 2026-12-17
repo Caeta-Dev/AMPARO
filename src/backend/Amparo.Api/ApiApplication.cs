@@ -1,0 +1,40 @@
+using Amparo.Application.Catalog;
+using Amparo.Infrastructure.Catalog;
+
+namespace Amparo.Api;
+
+public static class ApiApplication
+{
+    public static WebApplication Create(string[] args)
+    {
+        var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+        {
+            Args = args,
+            ApplicationName = typeof(ApiApplication).Assembly.GetName().Name
+        });
+        builder.Services.AddControllers();
+        builder.Services.AddHealthChecks();
+        builder.Services.AddOpenApi();
+        builder.Services.AddProblemDetails();
+        builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
+        builder.Services.AddSingleton<ICatalogRepository, JsonCatalogRepository>();
+        var reviewDays = builder.Configuration.GetValue<int?>("Catalog:ReviewIntervalDays") ?? 30;
+        if (reviewDays < 1 || reviewDays > 365)
+            throw new InvalidOperationException("Intervalo de revisão do catálogo inválido.");
+        builder.Services.AddScoped(provider => new CatalogService(
+            provider.GetRequiredService<ICatalogRepository>(),
+            provider.GetRequiredService<TimeProvider>(), reviewDays));
+
+        var app = builder.Build();
+        app.UseExceptionHandler(handler => handler.Run(context =>
+            Results.Problem(statusCode: 500, title: "Não foi possível consultar o serviço.")
+                .ExecuteAsync(context)));
+        if (app.Environment.IsDevelopment())
+            app.MapOpenApi();
+        app.UseHttpsRedirection();
+        app.UseAuthorization();
+        app.MapControllers();
+        app.MapHealthChecks("/health");
+        return app;
+    }
+}

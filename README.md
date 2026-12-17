@@ -17,7 +17,9 @@ A solução `Amparo.sln` inclui os quatro projetos do backend e os dois projetos
 
 A API oferece `GET /health` usando os health checks do ASP.NET Core. A resposta esperada é HTTP 200 com corpo `Healthy`, sem detalhes internos. O endpoint verifica somente a execução da aplicação, sem verificar catálogo, banco ou serviços externos.
 
-Os exemplos de previsão do tempo, classes vazias e testes vazios dos templates ainda existem. Não representam funcionalidades do AMPARO nem cobertura das regras de negócio.
+O catálogo inicial implementa município, categorias, ofertas, metadados de origem e filtros. As rotas `/api/demo` usam três instituições fictícias identificadas. O catálogo público permanece sem instituições reais, aguardando validação das fontes.
+
+Os templates de previsão do tempo, classes vazias e testes vazios foram substituídos pela implementação e pelos testes do catálogo. Consulte [o escopo, os contratos e as limitações do catálogo inicial](docs/catalogo-inicial.md).
 
 DeployLab, Dockerfile e Compose permanecem preservados. A configuração de publicação atual continua direcionada ao laboratório, sem deploy do novo backend.
 
@@ -51,7 +53,8 @@ Encerrar a API com Ctrl+C no terminal que executou `dotnet run`. A execução HT
 - A imagem apresentada pelo responsável confirma a API iniciada em `http://localhost:5164` no ambiente Development.
 - O responsável confirmou `GET http://localhost:5164/health` com HTTP 200 e corpo `Healthy`, usando `Invoke-WebRequest` com `-UseBasicParsing`.
 - O perfil HTTP emitiu um aviso de porta HTTPS não determinada para redirecionamento. A validação local utiliza HTTP; HTTPS permanece pendente.
-- Os dois testes existentes são exemplos vazios. Mesmo que passem, não validam o endpoint ou regras de negócio.
+- Os dois testes executados na fundação eram exemplos vazios. Foram substituídos neste incremento por testes de catálogo e HTTP. O responsável apresentou build concluído em 12,1 segundos e execução de 42 testes, todos aprovados, sem falhas ou ignorados, em 5,5 segundos.
+- O responsável apresentou a validação HTTP manual de `/api/institutions`, com lista pública vazia e `isSynthetic=false`, e de `/api/demo/institutions?categoryId=juridico`, com as instituições fictícias A e C, marcação demonstrativa e metadados de origem. Essa evidência não confirma a execução dos testes automatizados.
 
 ## Documentação e próximos passos
 
@@ -59,6 +62,6 @@ Encerrar a API com Ctrl+C no terminal que executou `dotnet run`. A execução HT
 - [Proposta de negócio](docs/amparo-proposta-negocio.html)
 - [Instruções do projeto](AGENTS.md)
 
-O próximo incremento previsto é a jornada SOS, catálogo e motor de cobertura, com entradas fechadas, separação de dados sintéticos, fontes verificadas e lista acessível.
+O catálogo inicial foi validado pelo responsável com build, 42 testes aprovados e consultas HTTP manuais. Permanecem pendentes o motor de cobertura, a jornada SOS, a validação de instituições reais e a interface com lista acessível.
 
 A entrega ainda precisa de frontend, testes funcionais, validação das fontes, documentação oficial de submissão, declaração consolidada de dependências e uso de IA, pitch e validação da hospedagem HostGator. Esta fundação contou com auxílio do Codex.
