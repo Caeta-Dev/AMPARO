@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amparo — Especificação funcional e técnica v0.1</title>
+<style>
+:root{color-scheme:dark;--bg:#10141d;--panel:#171d28;--panel2:#202939;--text:#e7eaf1;--muted:#b5bfd0;--edge:#364256;--accent:#c8a6f3;--cyan:#8ed9d2}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:var(--bg)}body{font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);margin:30px auto;padding:0 26px;max-width:1160px}
+header{padding:25px 28px;border:1px solid var(--edge);border-left:4px solid var(--accent);border-radius:14px;background:var(--panel)}h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:0 0 16px;letter-spacing:-.025em}header p{margin:8px 0;color:var(--muted)}header strong{color:var(--text)}h2{font-size:22px;margin-top:34px;border-bottom:1px solid var(--edge);padding-bottom:10px;color:var(--accent)}h3{font-size:17px;color:var(--cyan)}table{border-collapse:collapse;width:100%;margin:12px 0;background:var(--panel)}th,td{border:1px solid var(--edge);text-align:left;padding:10px 12px;vertical-align:top}th{background:var(--panel2);color:var(--text)}tbody tr:nth-child(even){background:#1a2230}code{background:#232c3c;color:#a9e8e0;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere;font-size:.92em}pre{background:#0c111a;color:var(--cyan);padding:19px;border:1px solid var(--edge);border-radius:10px;overflow:auto;line-height:1.5}a{color:#c9adf3;overflow-wrap:anywhere}a:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}nav{padding:14px 16px;margin:18px 0;background:var(--panel);border:1px solid var(--edge);border-radius:10px;display:flex;gap:12px 20px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:600;font-size:14px}nav a:hover{text-decoration:underline}li{margin:6px 0}.note{border-left:3px solid var(--accent);padding:12px 16px;background:#25243a;border-radius:0 8px 8px 0;color:#e5d9f7}.table-wrap{overflow-x:auto;border-radius:8px}.muted,footer{color:var(--muted)}hr{border:0;border-top:1px solid var(--edge)}section{scroll-margin-top:15px}footer{margin:40px 0 20px}
+@media(max-width:600px){body{margin:16px auto;padding:0 12px}header{padding:18px}th,td{padding:8px;min-width:88px}h1{font-size:25px}h2{font-size:20px}nav{gap:8px 14px}}
+@media print{:root{color-scheme:light;--bg:#fff;--panel:#fff;--panel2:#eee;--text:#181818;--muted:#444;--edge:#bbb;--accent:#43265c;--cyan:#174e50}body{margin:0;max-width:none}nav{display:none}tr{break-inside:avoid}tbody tr:nth-child(even){background:#f8f8f8}a{color:#222}pre,code,.note{background:#f5f5f5;color:#222}}
+</style>
+</head><body>
+<header><h1>AMPARO — Especificação funcional e técnica</h1><p><strong>Slogan:</strong> Nenhuma mulher precisa enfrentar a violência sozinha.</p><p>Versão 0.2 · 16/12/2026 · Hackathon Papo de Dev RJ · documento de referência do MVP em desenvolvimento.</p><p><strong>Nome escolhido:</strong> AMPARO. Repositório: J-Caeta/AMPARO.</p></header>
+<nav aria-label="Sumário"><a href="#visao">Visão</a><a href="#escopo">Escopo</a><a href="#regras">Regras de negócio</a><a href="#logica">Motor de busca</a><a href="#arquitetura">Arquitetura</a><a href="#dados">Dados</a><a href="#api">API</a><a href="#qa">Testes</a><a href="#entrega">Entrega</a></nav>
+<section id="visao"><h2>1. Definição do produto</h2>
+<p>O Amparo é uma plataforma independente de impacto social que auxilia a localização de serviços públicos e organizações de apoio a mulheres em situação de violência, facilita a descoberta de alternativas de acolhimento e autonomia e permite demonstrar a organização de uma rede colaborativa de instituições e apoiadores supervisionados.</p>
+<p><strong>Problema:</strong> informação fragmentada, dificuldade de localizar modalidades de apoio, barreiras à continuidade da assistência e à autonomia. <strong>Objetivo:</strong> contribuir para a prevenção da violência e do feminicídio pela redução dessas barreiras. Não diagnostica risco, investiga casos, presta atendimento de emergência ou comprova redução de crimes.</p>
+<p><strong>Proposta diferenciadora:</strong> catálogo estruturado + mapa público + composição de serviços complementares + governança de apoiadores + oportunidades de recomeço. A busca calcula cobertura de necessidades e explicita lacunas, ao invés de apenas orientar em texto.</p>
+<h3>Perfis e jornadas</h3>
+<div class="table-wrap"><table><thead><tr><th>Perfil</th><th>Jornada</th><th>Permissões no MVP</th></tr></thead><tbody>
+<tr><td>Visitante</td><td>Escolher município e tipos de apoio; comparar opções; acessar a fonte oficial</td><td>Busca sem conta, mapa/lista, oportunidades fictícias somente leitura, acesso aos canais oficiais.</td></tr>
+<tr><td>Apoiador/ONG demonstrativo</td><td>Simular contribuição institucional ou voluntariado</td><td>Área de sandbox isolada, somente registros sintéticos predefinidos; nenhuma inscrição real.</td></tr>
+<tr><td>Moderador demonstrativo</td><td>Avaliar proposta fictícia e atualizar sua situação</td><td>Somente dados sintéticos; aprovar/rejeitar/suspender e consultar auditoria de demonstração.</td></tr>
+<tr><td>Organização parceira (futuro)</td><td>Manter catálogo e oferecer serviços supervisionados</td><td>Fora do MVP real; exige validação, parceria, processo de segurança e autorização adequada.</td></tr>
+</tbody></table></div></section>
+<section id="escopo"><h2>2. Escopo priorizado</h2><p>Rio de Janeiro como cidade-piloto. Arquitetura e prazos são sugestões; aprovação de marca, disponibilidade da VPS e das fontes de dados ainda pendentes.</p>
+<div class="table-wrap"><table><thead><tr><th>Prioridade</th><th>Módulo</th><th>Entrega verificável</th></tr></thead><tbody>
+<tr><td>P0</td><td>SOS</td><td>Exibição destacada de 190 (perigo imediato) e 180 (orientação e denúncias); links/telefone oficiais, sem criar alertas ou despachos.</td></tr>
+<tr><td>P0</td><td>Mapa</td><td>Catálogo de serviços institucionais públicos permitidos, fontes, data de verificação, filtros e lista alternativa; mapa somente com coordenadas institucionais públicas verificadas.</td></tr>
+<tr><td>P0</td><td>Motor de cobertura</td><td>Combina categorias necessárias com serviços elegíveis. Mostra opções, cobertura de necessidades, lacunas e alternativa; não estima segurança, urgência clínica ou sucesso do atendimento.</td></tr>
+<tr><td>P0</td><td>Rede</td><td>Fluxo de submissão e moderação de registros fictícios usando modelos fechados; não coleta informações abertas dos visitantes.</td></tr>
+<tr><td>P0</td><td>Recomeço</td><td>Mural de oportunidades fictícias identificadas e filtráveis; sem candidatura ou contato real.</td></tr>
+<tr><td>P0</td><td>Publicação e qualidade</td><td>Aplicação na HostGator, testes automatizados do motor e da moderação, README, quatro respostas, pitch e bibliografia.</td></tr>
+<tr><td>P1</td><td>Inteligência</td><td>Resumo de cobertura do catálogo por município/categoria e dados desatualizados; não confundir ausência no catálogo com inexistência real.</td></tr>
+<tr><td>P1</td><td>Acessibilidade adicional</td><td>Melhorias de leitura, foco, contraste e navegação, testes em telefone e desktop.</td></tr>
+<tr><td>P2</td><td>Evolução</td><td>Parcerias reais, validação profissional, verificação institucional, encaminhamentos com consentimento e avaliação de resultados; não fazem parte da entrega.</td></tr>
+</tbody></table></div>
+<p class="note"><strong>Não escopo:</strong> relatos ou denúncias reais, dados de vítimas, prontuários, chat direto com desconhecidos, GPS de usuários, endereços protegidos, botão que simula polícia acionada, pontuação individual de perigo, mapa de agressões, monitoramento, coleta de documentos, encaminhamento real automatizado e pagamentos.</p></section>
+<section id="regras"><h2>3. Regras de negócio e critérios de aceite</h2>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Regra de negócio</th><th>Aceite verificável</th></tr></thead><tbody>
+<tr><td>RN-01</td><td>Busca pública gratuita e anônima, sem login obrigatório.</td><td>Visitante consulta mapa/lista e oportunidades sem fornecer dados pessoais.</td></tr>
+<tr><td>RN-02</td><td>Perigo imediato tem acesso destacado ao 190; 180 orienta e encaminha denúncias. Não apresentar o Amparo como atendimento oficial.</td><td>Canais visíveis no mobile e desktop; nenhum evento de alerta é enviado; fonte institucional disponível.</td></tr>
+<tr><td>RN-03</td><td>Consulta limitada a município selecionado e categorias fechadas; não coleta posição exata, endereço da usuária, texto livre ou relatos.</td><td>Requisição e UI não aceitam campos pessoais; seleção é descartada ao sair/recarregar conforme o desenho, sem histórico de busca persistido pelo projeto.</td></tr>
+<tr><td>RN-04</td><td>Somente contatos/endereço públicos institucionais autorizados podem ser disponibilizados. Excluir abrigos sigilosos, residências e identificadores individuais.</td><td>Serviço com endereço sensível ou fonte inexistente não pode ser publicado nem retornar na API pública.</td></tr>
+<tr><td>RN-05</td><td>Serviço público deve ter fonte, data de consulta, categoria, município e situação; horários e disponibilidade desconhecidos devem ser explícitos.</td><td>Campos obrigatórios validados; não exibir “aberto agora” ou vaga sem evidência atual.</td></tr>
+<tr><td>RN-06</td><td>Registros sem confirmação, suspensos ou com informação crítica vencida não são recomendados como disponíveis.</td><td>Motor exclui suspensos/inaptos; registros a revisar são sinalizados separadamente, sem garantir atendimento. Política inicial proposta: revisar em 30 dias, configurável.</td></tr>
+<tr><td>RN-07</td><td>Perfis demonstrativos e serviços sintéticos têm marcação explícita, sem nomes/CPFs/fotos/ocorrências de pessoas reais.</td><td>Rótulo “Dado fictício — demonstração” em lista, detalhe, mapa conceitual e relatórios; fictícios não se misturam a resultados reais por padrão.</td></tr>
+<tr><td>RN-08</td><td>Compatibilidade depende de categorias, abrangência e restrições declaradas; inexistência de combinação gera lacuna explícita.</td><td>Necessidades não atendidas aparecem separadas; nenhuma alternativa é inventada.</td></tr>
+<tr><td>RN-09</td><td>Apoiador somente pode aparecer na rede demonstrativa após avaliação de uma organização/moderador sintético. Não há publicação por autoaprovação.</td><td>Estados pendente, aprovado, rejeitado ou suspenso; transição não autorizada é recusada no servidor.</td></tr>
+<tr><td>RN-10</td><td>Voluntários não recebem demandas privadas, contatos ou localização de mulheres; não são mapeados individualmente.</td><td>Nenhuma API ou tela permite chat, contato direto ou consulta a vítimas; supervisão institucional é requisito da evolução.</td></tr>
+<tr><td>RN-11</td><td>Somente oportunidades sintéticas demonstradas no mural; não coletar candidaturas.</td><td>Cartões indicam modalidade, município, requisitos genéricos e situação; não há formulário de candidatura real.</td></tr>
+<tr><td>RN-12</td><td>Não registrar consultas e necessidades individuais, analytics, rastreadores, notificações ou histórico de localização. Isolar sandbox administrativo dos visitantes.</td><td>Revisão de armazenamento local, rede e logs de aplicação; verificar política de logs de proxy/hospedagem, especialmente IPs, antes do deploy; não alegar anonimato absoluto.</td></tr>
+<tr><td>RN-13</td><td>Indicadores são agregados e representam exclusivamente os dados catalogados/sintéticos.</td><td>Sem registros individuais; mostrar data de referência e diferença entre zero observado, dado ausente e erro.</td></tr>
+<tr><td>RN-14</td><td>Interface oferece texto claro e alternativa de lista acessível ao mapa.</td><td>Consulta funcional por teclado, contrastes verificáveis, zoom e tamanho móvel; documentar testes e limitações.</td></tr>
+<tr><td>RN-15</td><td>Autonomia: a mulher escolhe voluntariamente como prosseguir; não gerar recomendação coercitiva, avaliação de risco ou promessa de proteção.</td><td>Resultado oferece opções, critérios de cobertura e links oficiais, sem obrigar sequência ou emitir alerta real.</td></tr>
+<tr><td>RN-16</td><td>Submissão congelada no primeiro envio; sem autocadastro real e sem alterações posteriores até 25/12.</td><td>Versão do commit registrada no README e e-mail; funcionalidades demonstrativas com estado efêmero/isolado, sem modificar a versão entregue.</td></tr>
+</tbody></table></div></section>
+<section id="logica"><h2>4. Motor de compatibilidade e cobertura</h2><p>Componente-chave para diferenciar o produto de um catálogo genérico. Recebe município, conjunto de categorias e preferências verificáveis (ex.: modalidade de atendimento). A demonstração usa um catálogo versionado.</p>
+<ol><li>Validar entradas fechadas e remover categorias duplicadas.</li><li>Selecionar somente serviços publicados, não suspensos, de nível de confirmação adequado e com abrangência compatível. Dados fictícios só em modo de demonstração separado.</li><li>Comparar interseção entre categorias declaradas de cada instituição e necessidades selecionadas.</li><li>Gerar alternativas de um ou, no máximo, três serviços e calcular a união das categorias cobertas; sem contar a mesma necessidade duas vezes. A abrangência geográfica precisa ser conhecida ou sinalizada.</li><li>Ordenar por maior cobertura, menos instituições e estabilidade de desempate (identificador). Nenhum ranqueamento de mulheres, de risco ou de locais seguros.</li><li>Retornar serviços, necessidades cobertas, lacunas e links oficiais. Exibir “confirme disponibilidade e condições com a instituição”.</li></ol>
+<h3>Exemplo fictício</h3><p>Necessidades: jurídica, psicossocial e qualificação. Serviço A cobre jurídica + psicossocial; serviço B cobre qualificação; serviço C cobre jurídica. A+B cobre 3/3; A+C cobre 2/3. O sistema explica o resultado e não confunde cobertura temática com vaga ou garantia de atendimento.</p>
+<p class="note">Para evitar dependência de IA ou APIs externas, a lógica é determinística, testável e limitada. Não usar IA para decidir urgência, avaliar vítimas ou produzir orientações individuais não verificadas.</p></section>
+<section id="arquitetura"><h2>5. Arquitetura proposta (não implementada)</h2>
+<pre>Usuário / browser
+    │ HTTPS
+    ▼
+HostGator VPS — Nginx
+    ├── Angular: SPA responsiva + lista alternativa ao mapa
+    └── /api → ASP.NET Core .NET 10
+          ├── Application: casos de uso / serviços
+          ├── Domain: entidades, invariantes e motor de cobertura
+          └── Infrastructure: catálogo, persistência e fontes
+                    ├── SQLite + EF Core (opcional conforme escopo)
+                    └── seed JSON versionado, sem dados pessoais
+    Docker Compose / GitHub Actions / xUnit</pre>
+<div class="table-wrap"><table><thead><tr><th>Decisão</th><th>Proposta</th></tr></thead><tbody>
+<tr><td>Backend</td><td>ASP.NET Core 10, C#, endpoints REST, validação, ProblemDetails e health endpoint sem detalhes sensíveis.</td></tr>
+<tr><td>Frontend</td><td>Angular, componentes leves, mobile-first, lista e mapa com Leaflet ou alternativa compatível com a licença. Dependências versionadas.</td></tr>
+<tr><td>Dados</td><td>SQLite/EF Core para catálogo se necessário; seeds JSON versionados. PostgreSQL futuro se indicado. Sem banco de vítimas.</td></tr>
+<tr><td>Mapa</td><td>Coordenadas públicas autorizadas e fonte/licença. Preferir tiles/contorno aprovados; avaliar exposição de IP e referer e disponibilidade. Sem geolocalização do visitante; oferecer lista caso mapa falhe. Não divulgar abrigos sigilosos.</td></tr>
+<tr><td>Admin demo</td><td>Estado efêmero isolado por sessão; servidor autoriza transições de casos sintéticos fixos ou sandbox fechado. Sem credenciais reais publicadas ou contas de pessoas.</td></tr>
+<tr><td>Deploy</td><td>VPS HostGator, Nginx + HTTPS + containers leves se validados. Build externo ao servidor; verificar CPU/RAM, firewall, certificado, acesso, logs, política de retenção.</td></tr>
+<tr><td>Qualidade</td><td>xUnit, testes de integração, testes de interface e revisão de segurança. .env.example sem segredos. Registro das limitações.</td></tr>
+</tbody></table></div></section>
+<section id="dados"><h2>6. Modelo lógico proposto</h2><div class="table-wrap"><table><thead><tr><th>Entidade</th><th>Campos / invariantes</th></tr></thead><tbody>
+<tr><td>Municipality</td><td>Id/código IBGE, nome, UF. Sem endereço de residência.</td></tr>
+<tr><td>ServiceCategory</td><td>Id, rótulo, descrição. Enum/catálogo (jurídico, psicossocial, proteção, assistência social, qualificação etc.).</td></tr>
+<tr><td>Institution</td><td>Id, nome institucional público, tipo, município, contato institucional permitido, endereço público opcional, coordenada pública opcional, status, IsSynthetic. Não cadastrar pessoas físicas.</td></tr>
+<tr><td>ServiceOffering</td><td>Id, InstitutionId, CategoryId, abrangência, modalidade, condições genéricas, horário declarado/unknown, estado, SourceId.</td></tr>
+<tr><td>SourceReference</td><td>URL, título, instituição responsável, consultadoEm, versão/recorte, precisão e licença aplicável.</td></tr>
+<tr><td>SupportApplicationDemo</td><td>Id sintético, tipo de apoiador, organização sintética, modalidades, status, data/estado da demonstração. Sem campo livre, documento ou contato pessoal.</td></tr>
+<tr><td>ModerationEventDemo</td><td>Id, ApplicationId, status anterior/novo, role sintético, código de motivo pré-definido, timestamp. Não contém descrição pessoal e é efêmero.</td></tr>
+<tr><td>OpportunityDemo</td><td>Id, instituição sintética, categoria, município, modalidade, requisitos genéricos, status, IsSynthetic=true. Nenhuma candidatura.</td></tr>
+</tbody></table></div>
+<p><strong>Relacionamentos:</strong> Municipality 1:N Institution; Institution 1:N ServiceOffering; ServiceCategory 1:N ServiceOffering; SourceReference 1:N ServiceOffering; SupportApplicationDemo 1:N ModerationEventDemo. O diagnóstico de cobertura é resultado transitório, não uma entidade persistida.</p></section>
+<section id="api"><h2>7. Contratos HTTP candidatos</h2><p>Proposta inicial; não são endpoints já existentes. Catálogo público contém somente dados autorizados. Demo em namespace separado.</p>
+<div class="table-wrap"><table><thead><tr><th>Método e rota</th><th>Descrição</th></tr></thead><tbody>
+<tr><td><code>GET /api/municipalities</code></td><td>Lista de municípios cobertos.</td></tr>
+<tr><td><code>GET /api/categories</code></td><td>Categorias de apoio.</td></tr>
+<tr><td><code>GET /api/institutions?municipalityId=&amp;categoryId=</code></td><td>Serviços públicos elegíveis, metadados e fontes; não retorna dados sigilosos.</td></tr>
+<tr><td><code>GET /api/institutions/{id}</code></td><td>Detalhe público permitido.</td></tr>
+<tr><td><code>POST /api/coverage/preview</code></td><td>Recebe apenas municipalityId, categoryIds e modalidade opcional; devolve combinações, cobertura, lacunas e referência. Sem persistência.</td></tr>
+<tr><td><code>GET /api/coverage/catalog-summary</code></td><td>Contagens agregadas do catálogo, sem inferir ausência real do serviço.</td></tr>
+<tr><td><code>GET /api/demo/opportunities</code></td><td>Mural sintético marcado como demonstração.</td></tr>
+<tr><td><code>POST /api/demo/applications</code></td><td>Cria simulação exclusivamente por seleção de template autorizado; nenhuma entrada de informação pessoal.</td></tr>
+<tr><td><code>POST /api/demo/applications/{id}/decision</code></td><td>Transição em sandbox autorizado e isolado; rejeita transições inválidas.</td></tr>
+<tr><td><code>GET /health</code></td><td>Verificação mínima de disponibilidade.</td></tr>
+</tbody></table></div>
+<p>Usar 400 para entrada inválida, 403 para ação não autorizada, 404 para recurso não visível e 409 para transição conflitante. Respostas vazias não devem ser confundidas com falha de integração. Não registrar payloads de consultas.</p></section>
+<section id="qa"><h2>8. Estratégia de QA e segurança</h2><ul>
+<li><strong>Unitários:</strong> união de categorias, desempate, exclusão de suspensos, ausência de resultados, separação sintética, transições de estado.</li>
+<li><strong>Integração:</strong> filtro válido/inválido; recursos não publicados inacessíveis; prevenção de acesso cruzado entre sandboxes; rejeição de campos não permitidos.</li>
+<li><strong>UI:</strong> busca, mudança de categoria, alternativa de lista, falha de mapa, mensagem de lacuna, fluxo de moderação demonstrativo, identificação de dados fictícios.</li>
+<li><strong>Segurança:</strong> desabilitar armazenamento de busca, analytics e geolocalização; não expor chaves; conferir logs Nginx/hosting; não capturar relatos reais; revisar cache e cabeçalhos; documentar risco de dispositivo monitorado.</li>
+<li><strong>Acessibilidade:</strong> testar teclado, foco visível, rótulos, contraste e leitura em mobile; registrar casos não avaliados.</li>
+<li><strong>Dados:</strong> confirmar fontes e campos permitidos antes de importar; sem scraping de informações privadas; não reproduzir endereços sigilosos.</li>
+</ul><p><strong>Definition of Done:</strong> fluxo principal demonstrável, regra testada, documentação reproduzível, fontes verificáveis, distinção de dados sintéticos, sem segredos/dados pessoais, deploy conferido e aceite disponível.</p></section>
+<section id="entrega"><h2>9. Plano de execução e entrega oficial</h2>
+<div class="table-wrap"><table><thead><tr><th>Data</th><th>Entrega interna</th></tr></thead><tbody>
+<tr><td>16/12</td><td>Aprovar nome/proposta, fechar MVP, rever fontes e regras, validar ambiente.</td></tr><tr><td>17/12</td><td>Catálogo, categorias, motor de cobertura e testes.</td></tr><tr><td>18/12</td><td>Angular, mapa/lista, rota pública e canais oficiais.</td></tr><tr><td>19/12</td><td>Sandbox da rede, mural sintético, resumo do catálogo se houver tempo.</td></tr><tr><td>20/12</td><td>Deploy, QA, segurança, documentação e pitch.</td></tr><tr><td>21/12</td><td>Revisão final, congelar commit e enviar até 14h (meta interna).</td></tr>
+</tbody></table></div>
+<p class="note">O e-mail anteriormente recebido indica 23h59 e o repositório oficial indica 18h. Confirmar com a organização; trabalhar pelo prazo mais conservador de 18h (Brasília). Entrega única, código e materiais acessíveis de 21 a 25/12, sem modificações após envio.</p>
+<p><strong>Documentos obrigatórios:</strong> README.md, docs/perguntas-projeto.md com motivação, impacto social, funcionamento, pitch e bibliografia; vídeo até 90 segundos ou descrição completa com prints; commit e link HostGator; .env.example quando aplicável; declaração do uso de IA/bibliotecas/templates. Não reaproveitar projeto próprio anterior como entrega.</p>
+<p><strong>Critérios oficiais:</strong> criatividade 30%, impacto social 25%, escalabilidade 20%, técnica 15%, documentação 10%. Escalabilidade significa alcance social potencial, não arquitetura distribuída. Nenhuma nota ou adoção real é garantida.</p></section>
+<section><h2>10. Fontes e decisões pendentes</h2>
+<ul><li><a href="https://github.com/thaissacarvalho/hackaton-natal-papo-de-dev">Repositório oficial</a> — regras, critérios, submissão e modelos (consultado anteriormente em 16/12/2026).</li><li><a href="https://www.gov.br/mulheres/pt-br/ligue180">Ministério das Mulheres — Ligue 180</a> — canais e rede de atendimento.</li><li><a href="https://www.gov.br/mulheres/pt-br/acesso-a-informacao/acoes-e-programas/programa-mulher-viver-sem-violencia">Programa Mulher Viver sem Violência</a> — modalidades de atendimento e autonomia.</li><li><a href="https://www.gov.br/mulheres/pt-br/central-de-conteudos/noticias/2026/agosto-defeso-eleitoral/como-ser-rede-de-apoio-para-uma-mulher-em-situacao-de-violencia">Orientação para redes de apoio</a> — sigilo, autonomia e acolhimento.</li><li><a href="https://www.rj.gov.br/secmulher/servicos">Secretaria da Mulher RJ — serviços</a> — catálogo inicial candidato; validar entrada por entrada.</li></ul>
+<p>Consulta das fontes institucionais: 16/12/2026. Pendentes: validação de cada fonte e licença, confirmação do ambiente HostGator e revisão profissional do conteúdo. Não é um sistema oficial nem em operação. Após o hackathon, qualquer tratamento de dados ou encaminhamento reais dependerá de avaliação especializada de proteção, privacidade e segurança e parcerias formalizadas.</p></section>
+<footer><hr><p>AMPARO — especificação técnica v0.2. Alinhada ao início do desenvolvimento; atualizar conforme o código real evoluir.</p></footer>
+</body></html>
