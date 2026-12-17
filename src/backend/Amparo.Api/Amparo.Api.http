@@ -22,3 +22,41 @@ GET {{Amparo.Api_HostAddress}}/api/institutions/demo-instituicao-a
 
 ### Deve retornar 400
 GET {{Amparo.Api_HostAddress}}/api/demo/institutions?categoryId=invalida
+
+### Dado fictício — demonstração. Primeira alternativa A+B, cobrindo três categorias
+POST {{Amparo.Api_HostAddress}}/api/demo/coverage/preview
+Content-Type: application/json
+
+{
+  "municipalityId": "3304557",
+  "categoryIds": ["juridico", "psicossocial", "qualificacao"]
+}
+
+### Catálogo público sem instituições reais. Três lacunas explícitas
+POST {{Amparo.Api_HostAddress}}/api/coverage/preview
+Content-Type: application/json
+
+{
+  "municipalityId": "3304557",
+  "categoryIds": ["juridico", "psicossocial", "qualificacao"]
+}
+
+### Dado fictício — demonstração. Seleção remota com primeira alternativa B+C
+POST {{Amparo.Api_HostAddress}}/api/demo/coverage/preview
+Content-Type: application/json
+
+{
+  "municipalityId": "3304557",
+  "categoryIds": ["juridico", "qualificacao"],
+  "modality": "Remote"
+}
+
+### Deve retornar 400 por campo fora do contrato
+POST {{Amparo.Api_HostAddress}}/api/demo/coverage/preview
+Content-Type: application/json
+
+{
+  "municipalityId": "3304557",
+  "categoryIds": ["juridico"],
+  "unexpected": "test-only-value"
+}

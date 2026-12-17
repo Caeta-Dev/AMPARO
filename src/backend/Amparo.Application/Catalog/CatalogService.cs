@@ -69,7 +69,7 @@ public sealed class CatalogService(ICatalogRepository repository, TimeProvider t
     private static CatalogResponse<T> Response<T>(bool synthetic, IReadOnlyList<T> items) =>
         new(synthetic, synthetic ? DemoLabel : null, items);
 
-    private static InstitutionDto ToDto(Institution institution) => new(
+    internal static InstitutionDto ToDto(Institution institution) => new(
         institution.Id, institution.Name, institution.MunicipalityId, institution.IsSynthetic,
         institution.IsSynthetic ? DemoLabel : null, institution.Status.ToString(), institution.Confirmation.ToString(),
         new(institution.Source!.Title, institution.Source.Reference, institution.Source.ConsultedOn, institution.Source.License),

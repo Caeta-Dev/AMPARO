@@ -19,6 +19,10 @@ A API oferece `GET /health` usando os health checks do ASP.NET Core. A resposta 
 
 O catálogo inicial implementa município, categorias, ofertas, metadados de origem e filtros. As rotas `/api/demo` usam três instituições fictícias identificadas. O catálogo público permanece sem instituições reais, aguardando validação das fontes.
 
+O motor de cobertura está implementado em `POST /api/coverage/preview` e `POST /api/demo/coverage/preview`, com combinações de até três instituições, categorias cobertas, lacunas e modalidade opcional. O responsável confirmou build e testes sem falhas neste incremento. Consulte [contrato, decisões e exemplos do motor](docs/motor-cobertura.md).
+
+O responsável confirmou manualmente a primeira alternativa demonstrativa A+B para jurídico, psicossocial e qualificação, com `coveredCount=3`, nenhuma lacuna, marcação fictícia e metadados de origem. Também informou que `dotnet build Amparo.sln` e `dotnet test Amparo.sln --no-build` passaram sem falhas. A quantidade total de testes e os tempos dessa execução não foram informados. Os 42 testes registrados abaixo correspondem ao incremento anterior do catálogo.
+
 Os templates de previsão do tempo, classes vazias e testes vazios foram substituídos pela implementação e pelos testes do catálogo. Consulte [o escopo, os contratos e as limitações do catálogo inicial](docs/catalogo-inicial.md).
 
 DeployLab, Dockerfile e Compose permanecem preservados. A configuração de publicação atual continua direcionada ao laboratório, sem deploy do novo backend.
@@ -62,6 +66,6 @@ Encerrar a API com Ctrl+C no terminal que executou `dotnet run`. A execução HT
 - [Proposta de negócio](docs/amparo-proposta-negocio.html)
 - [Instruções do projeto](AGENTS.md)
 
-O catálogo inicial foi validado pelo responsável com build, 42 testes aprovados e consultas HTTP manuais. Permanecem pendentes o motor de cobertura, a jornada SOS, a validação de instituições reais e a interface com lista acessível.
+O catálogo inicial e o motor de cobertura foram validados pelo responsável com build, testes e consultas HTTP manuais. Permanecem pendentes a jornada SOS, a validação de instituições reais e a interface com lista acessível.
 
 A entrega ainda precisa de frontend, testes funcionais, validação das fontes, documentação oficial de submissão, declaração consolidada de dependências e uso de IA, pitch e validação da hospedagem HostGator. Esta fundação contou com auxílio do Codex.

@@ -1,6 +1,6 @@
 # Catálogo inicial
 
-Este incremento implementa a consulta de catálogo por município e categoria. O motor de combinações, SOS, interface e mapa ainda não foram implementados.
+Este incremento implementa a consulta de catálogo por município e categoria. O [motor de cobertura](motor-cobertura.md) foi implementado em incremento posterior, com build, testes e cenário HTTP demonstrativo confirmados pelo responsável. SOS, interface e mapa ainda não foram implementados.
 
 ## Dados e origem
 

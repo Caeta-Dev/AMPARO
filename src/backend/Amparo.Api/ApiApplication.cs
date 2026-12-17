@@ -1,4 +1,5 @@
 using Amparo.Application.Catalog;
+using Amparo.Application.Coverage;
 using Amparo.Infrastructure.Catalog;
 
 namespace Amparo.Api;
@@ -22,6 +23,9 @@ public static class ApiApplication
         if (reviewDays < 1 || reviewDays > 365)
             throw new InvalidOperationException("Intervalo de revisão do catálogo inválido.");
         builder.Services.AddScoped(provider => new CatalogService(
+            provider.GetRequiredService<ICatalogRepository>(),
+            provider.GetRequiredService<TimeProvider>(), reviewDays));
+        builder.Services.AddScoped(provider => new CoverageService(
             provider.GetRequiredService<ICatalogRepository>(),
             provider.GetRequiredService<TimeProvider>(), reviewDays));
 
