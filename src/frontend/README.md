@@ -26,6 +26,8 @@ O modo público é o padrão e contém o NUDEM como primeiro registro institucio
 
 O endereço público institucional pode ser pesquisado no OpenStreetMap por link acionado pela pessoa. Não há mapa embutido, coordenadas fixadas ou geolocalização da visitante. O responsável apresentou build concluído e 18 testes aprovados após a inclusão do link.
 
+O Amparo Recomeço foi adicionado como mural de três exemplos fictícios com filtro de modalidade e sem candidatura. O responsável confirmou build de produção e informou que os testes passaram após a correção da asserção de isolamento do catálogo público.
+
 ## Dependências
 
 Não foram adicionadas bibliotecas à instalação gerada pelo CLI. Preservar o `package-lock.json`. Em instalações posteriores, executar `npm ci`. Analytics do CLI está desabilitado em `angular.json`.

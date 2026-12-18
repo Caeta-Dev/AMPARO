@@ -190,10 +190,15 @@
   .site-header {
     gap: 0.8rem;
     min-height: 80px;
+    flex-wrap: wrap;
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
   }
   .site-header nav {
     gap: 0.8rem;
     font-size: 0.75rem;
+    flex-wrap: wrap;
+    margin-left: 0;
   }
   .brand {
     font-size: 0.85rem;

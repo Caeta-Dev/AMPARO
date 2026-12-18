@@ -3,10 +3,11 @@ import { Subscription } from 'rxjs';
 import { CatalogApi } from './catalog-api';
 import { CatalogMode, Category, CoveragePreview, Modality, Municipality } from './catalog.models';
 import { InstitutionCard } from './institution-card';
+import { Recomeco } from './recomeco';
 
 @Component({
   selector: 'app-root',
-  imports: [InstitutionCard],
+  imports: [InstitutionCard, Recomeco],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })

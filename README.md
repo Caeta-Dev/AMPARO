@@ -25,6 +25,8 @@ O responsável confirmou manualmente a primeira alternativa demonstrativa A+B pa
 
 A primeira interface Angular está implementada em `src/frontend`, com canais oficiais, seleção fechada, demonstração explícita, alternativas e lista de instituições. O responsável confirmou instalação, build de produção concluído em 3,064 segundos e 17 testes aprovados. O Codex realizou revisão parcial no navegador, conferindo demonstração, lacunas, troca de modo, resultado público vazio e apresentação em largura estreita. Consulte [execução, evidências e critérios de validação do frontend](docs/frontend.md).
 
+O mural Amparo Recomeço foi adicionado à interface com três oportunidades estritamente fictícias, filtro fechado por modalidade e nenhuma candidatura. O responsável apresentou build de produção concluído em 2,701 segundos. A primeira execução dos 19 testes teve 18 aprovações e uma falha em uma asserção que abrangia a página inteira; após restringi-la ao resultado público, o responsável informou que a nova execução passou sem falhas. A saída completa dessa segunda execução não foi compartilhada.
+
 O formulário recebeu correção da orientação de município e ajustes de acessibilidade, com instruções associadas aos controles, status de seleção alterada, acesso por teclado ao resultado e preservação do foco durante a consulta. Os testes de regressão estão incluídos nos 17 testes aprovados na execução apresentada pelo responsável. A avaliação completa de acessibilidade permanece pendente.
 
 Os templates de previsão do tempo, classes vazias e testes vazios foram substituídos pela implementação e pelos testes do catálogo. Consulte [o escopo, os contratos e as limitações do catálogo inicial](docs/catalogo-inicial.md).

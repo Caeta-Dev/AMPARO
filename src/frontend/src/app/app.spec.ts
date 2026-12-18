@@ -110,6 +110,22 @@ describe('Jornada de apoio', () => {
     expect(element.querySelector('input[type="text"], textarea, input[type="file"]')).toBeNull();
   });
 
+  it('mostra somente oportunidades fictícias e filtra sem candidatura', () => {
+    const element = fixture.nativeElement as HTMLElement;
+    const mural = element.querySelector('app-recomeco')!;
+    expect(mural.querySelectorAll('.opportunity-card')).toHaveLength(3);
+    expect(mural.querySelectorAll('.demo-tag')).toHaveLength(3);
+    expect(mural.textContent).toContain('não recebe candidaturas');
+    expect(mural.querySelector('form, input, textarea, a[href^="mailto:"]')).toBeNull();
+    const select = mural.querySelector('select')!;
+    select.value = 'Remota';
+    select.dispatchEvent(new Event('change'));
+    fixture.detectChanges();
+    expect(mural.querySelectorAll('.opportunity-card')).toHaveLength(1);
+    expect(mural.textContent).toContain('Trilha inicial de escrita profissional');
+    expect(mural.textContent).not.toContain('Oficina introdutória de ferramentas digitais');
+  });
+
   it('exige município e categoria antes de consultar', () => {
     app.search();
     http.expectNone('/api/coverage/preview');
@@ -229,14 +245,16 @@ describe('Jornada de apoio', () => {
       },
       availabilityNotice: 'Confirme condições com a instituição.',
       publicAddress: 'Avenida Marechal Câmara, 271, Centro, Rio de Janeiro, RJ',
+      offerings: [{ categoryId: 'juridico', municipalityIds: ['3304557'], modality: 'InPerson' }],
     };
     const publicPreview = preview(false);
     publicPreview.alternatives[0].institutions = [publicInstitution];
+    publicPreview.notice = 'Compatibilidade temática, sem garantia de atendimento.';
     http.expectOne('/api/coverage/preview').flush(publicPreview);
     fixture.detectChanges();
     const element = fixture.nativeElement as HTMLElement;
     expect(element.textContent).toContain('NUDEM — Defensoria Pública');
-    expect(element.textContent).not.toContain('Dado fictício — demonstração');
+    expect(element.querySelector('#resultados')?.textContent).not.toContain('Dado fictício — demonstração');
     const link = element.querySelector<HTMLAnchorElement>('.institution-card .source-reference a');
     expect(link?.href).toBe('https://defensoria.rj.def.br/Cidadao/NUDEM');
     expect(link?.rel).toContain('noreferrer');
