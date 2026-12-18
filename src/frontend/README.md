@@ -1,0 +1,31 @@
+# AMPARO — interface
+
+SPA Angular 22 gerada com CLI 22.0.0. A instalação foi confirmada pelo responsável. A interface de SOS, seleção de apoio, lista e cobertura está implementada. O responsável apresentou build de produção concluído e 17 testes aprovados após os ajustes de acessibilidade. Há revisão parcial no navegador registrada. A avaliação completa de acessibilidade e a publicação permanecem pendentes.
+
+## Comandos
+
+Executar manualmente nesta pasta, pelo Git Bash.
+
+```bash
+npm run build
+npm test -- --watch=false
+npm start
+```
+
+Abrir `http://127.0.0.1:4200`. A API precisa estar iniciada na porta 5164 para carregar as opções e consultar resultados.
+
+Para iniciar a API em outro terminal, a partir da raiz do repositório, usar a compilação do backend já validada.
+
+```bash
+dotnet run --project src/backend/Amparo.Api/Amparo.Api.csproj --no-build --launch-profile http
+```
+
+O proxy de desenvolvimento encaminha `/api/**` à API local. Não é configuração de produção.
+
+O modo público é o padrão e ainda não tem instituições reais. Para explorar os exemplos, escolher Demonstração, Rio de Janeiro e as categorias desejadas. Todos os registros de demonstração são fictícios.
+
+## Dependências
+
+Não foram adicionadas bibliotecas à instalação gerada pelo CLI. Preservar o `package-lock.json`. Em instalações posteriores, executar `npm ci`. Analytics do CLI está desabilitado em `angular.json`.
+
+Consulte [a documentação do frontend](../../docs/frontend.md) para escopo, decisões visuais, licenças diretas revisadas, cenários de teste e limitações.

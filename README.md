@@ -23,6 +23,10 @@ O motor de cobertura está implementado em `POST /api/coverage/preview` e `POST 
 
 O responsável confirmou manualmente a primeira alternativa demonstrativa A+B para jurídico, psicossocial e qualificação, com `coveredCount=3`, nenhuma lacuna, marcação fictícia e metadados de origem. Também informou que `dotnet build Amparo.sln` e `dotnet test Amparo.sln --no-build` passaram sem falhas. A quantidade total de testes e os tempos dessa execução não foram informados. Os 42 testes registrados abaixo correspondem ao incremento anterior do catálogo.
 
+A primeira interface Angular está implementada em `src/frontend`, com canais oficiais, seleção fechada, demonstração explícita, alternativas e lista de instituições. O responsável confirmou instalação, build de produção concluído em 3,064 segundos e 17 testes aprovados. O Codex realizou revisão parcial no navegador, conferindo demonstração, lacunas, troca de modo, resultado público vazio e apresentação em largura estreita. Consulte [execução, evidências e critérios de validação do frontend](docs/frontend.md).
+
+O formulário recebeu correção da orientação de município e ajustes de acessibilidade, com instruções associadas aos controles, status de seleção alterada, acesso por teclado ao resultado e preservação do foco durante a consulta. Os testes de regressão estão incluídos nos 17 testes aprovados na execução apresentada pelo responsável. A avaliação completa de acessibilidade permanece pendente.
+
 Os templates de previsão do tempo, classes vazias e testes vazios foram substituídos pela implementação e pelos testes do catálogo. Consulte [o escopo, os contratos e as limitações do catálogo inicial](docs/catalogo-inicial.md).
 
 DeployLab, Dockerfile e Compose permanecem preservados. A configuração de publicação atual continua direcionada ao laboratório, sem deploy do novo backend.
@@ -66,6 +70,6 @@ Encerrar a API com Ctrl+C no terminal que executou `dotnet run`. A execução HT
 - [Proposta de negócio](docs/amparo-proposta-negocio.html)
 - [Instruções do projeto](AGENTS.md)
 
-O catálogo inicial e o motor de cobertura foram validados pelo responsável com build, testes e consultas HTTP manuais. Permanecem pendentes a jornada SOS, a validação de instituições reais e a interface com lista acessível.
+O catálogo inicial, o motor de cobertura e a primeira interface com SOS e lista foram validados pelo responsável com build e testes. Também há consultas HTTP e revisão parcial no navegador registradas. Permanecem pendentes mapa, instituições reais validadas, Rede, Recomeço, revisão completa de acessibilidade e publicação.
 
-A entrega ainda precisa de frontend, testes funcionais, validação das fontes, documentação oficial de submissão, declaração consolidada de dependências e uso de IA, pitch e validação da hospedagem HostGator. Esta fundação contou com auxílio do Codex.
+A entrega ainda precisa da validação do frontend, dos demais módulos P0, das fontes, da documentação oficial de submissão, da declaração consolidada de dependências e uso de IA, do pitch e da validação da hospedagem HostGator. A implementação contou com auxílio do Codex.
