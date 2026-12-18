@@ -13,6 +13,7 @@
     {
       "id": "nudem-rj",
       "name": "NUDEM — Defensoria Pública do Estado do Rio de Janeiro",
+      "publicAddress": "Avenida Marechal Câmara, 271, Centro, Rio de Janeiro, RJ",
       "municipalityId": "3304557",
       "isSynthetic": false,
       "status": "Published",

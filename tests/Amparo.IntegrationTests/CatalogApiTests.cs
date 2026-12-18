@@ -71,7 +71,7 @@ public sealed class CatalogApiTests(CatalogApiFixture fixture) : IClassFixture<C
         Assert.Equal("https://defensoria.rj.def.br/Cidadao/NUDEM", item.GetProperty("source").GetProperty("reference").GetString());
         Assert.Equal("2026-12-17", item.GetProperty("source").GetProperty("consultedOn").GetString());
         Assert.Equal("juridico", Assert.Single(item.GetProperty("offerings").EnumerateArray()).GetProperty("categoryId").GetString());
-        Assert.False(item.TryGetProperty("address", out _));
+        Assert.Equal("Avenida Marechal Câmara, 271, Centro, Rio de Janeiro, RJ", item.GetProperty("publicAddress").GetString());
         Assert.False(item.TryGetProperty("phone", out _));
         Assert.DoesNotContain("demo-instituicao", json.RootElement.GetRawText());
     }
@@ -102,6 +102,7 @@ public sealed class CatalogApiTests(CatalogApiFixture fixture) : IClassFixture<C
             Assert.False(string.IsNullOrWhiteSpace(item.GetProperty("source").GetProperty("reference").GetString()));
             Assert.Equal("2026-12-16", item.GetProperty("source").GetProperty("consultedOn").GetString());
             Assert.False(item.TryGetProperty("address", out _));
+            Assert.Equal(JsonValueKind.Null, item.GetProperty("publicAddress").ValueKind);
             Assert.False(item.TryGetProperty("phone", out _));
         }
     }

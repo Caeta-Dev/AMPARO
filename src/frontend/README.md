@@ -24,6 +24,8 @@ O proxy de desenvolvimento encaminha `/api/**` à API local. Não é configuraç
 
 O modo público é o padrão e contém o NUDEM como primeiro registro institucional com fonte oficial, em apoio jurídico presencial. Para explorar combinações com modelos sintéticos, escolher Demonstração, Rio de Janeiro e as categorias desejadas. Todos os registros de demonstração são fictícios. O responsável confirmou o novo build de produção e 18 testes aprovados após a inclusão do NUDEM.
 
+O endereço público institucional pode ser pesquisado no OpenStreetMap por link acionado pela pessoa. Não há mapa embutido, coordenadas fixadas ou geolocalização da visitante. O responsável apresentou build concluído e 18 testes aprovados após a inclusão do link.
+
 ## Dependências
 
 Não foram adicionadas bibliotecas à instalação gerada pelo CLI. Preservar o `package-lock.json`. Em instalações posteriores, executar `npm ci`. Analytics do CLI está desabilitado em `angular.json`.

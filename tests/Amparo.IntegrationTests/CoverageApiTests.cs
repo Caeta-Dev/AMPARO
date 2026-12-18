@@ -47,6 +47,8 @@ public sealed class CoverageApiTests(CatalogApiFixture fixture) : IClassFixture<
         Assert.False(json.RootElement.GetProperty("isSynthetic").GetBoolean());
         var best = Assert.Single(json.RootElement.GetProperty("alternatives").EnumerateArray());
         Assert.Equal("nudem-rj", Assert.Single(best.GetProperty("institutions").EnumerateArray()).GetProperty("id").GetString());
+        Assert.Equal("Avenida Marechal Câmara, 271, Centro, Rio de Janeiro, RJ",
+            best.GetProperty("institutions")[0].GetProperty("publicAddress").GetString());
         Assert.Equal("juridico", Assert.Single(json.RootElement.GetProperty("coveredCategoryIds").EnumerateArray()).GetString());
         Assert.Equal(new[] { "psicossocial", "qualificacao" }, json.RootElement.GetProperty("missingCategoryIds").EnumerateArray().Select(x => x.GetString()));
         Assert.DoesNotContain("demo-instituicao", json.RootElement.GetRawText());

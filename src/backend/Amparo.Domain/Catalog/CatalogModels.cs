@@ -22,6 +22,8 @@ public sealed record Institution(
     SourceReference? Source,
     IReadOnlyList<ServiceOffering> Offerings)
 {
+    public string? PublicAddress { get; init; }
+
     public bool IsEligible(bool synthetic, DateOnly today, int reviewIntervalDays)
     {
         if (IsSynthetic != synthetic || Status != PublicationStatus.Published ||

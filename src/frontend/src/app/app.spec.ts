@@ -28,6 +28,7 @@ function institution(synthetic = true): Institution {
     },
     offerings: [{ categoryId: 'juridico', municipalityIds: ['3304557'], modality: 'Hybrid' }],
     availabilityNotice: 'Demonstração fictícia, sem atendimento ou contato real.',
+    publicAddress: null,
   };
 }
 function preview(synthetic = true): CoveragePreview {
@@ -227,6 +228,7 @@ describe('Jornada de apoio', () => {
         license: 'Licença de conteúdo não informada',
       },
       availabilityNotice: 'Confirme condições com a instituição.',
+      publicAddress: 'Avenida Marechal Câmara, 271, Centro, Rio de Janeiro, RJ',
     };
     const publicPreview = preview(false);
     publicPreview.alternatives[0].institutions = [publicInstitution];
@@ -238,6 +240,10 @@ describe('Jornada de apoio', () => {
     const link = element.querySelector<HTMLAnchorElement>('.institution-card .source-reference a');
     expect(link?.href).toBe('https://defensoria.rj.def.br/Cidadao/NUDEM');
     expect(link?.rel).toContain('noreferrer');
+    const mapLink = element.querySelector<HTMLAnchorElement>('.institution-card .map-search-link');
+    expect(mapLink?.href).toContain('openstreetmap.org/search?query=');
+    expect(mapLink?.href).toContain('Avenida%20Marechal%20C%C3%A2mara');
+    expect(mapLink?.rel).toContain('noreferrer');
   });
 
   it('limpa resultados quando muda a seleção', () => {

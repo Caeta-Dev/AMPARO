@@ -25,6 +25,7 @@ export interface Institution {
   source: { title: string; reference: string; consultedOn: string; license: string };
   offerings: { categoryId: string; municipalityIds: string[]; modality: Modality }[];
   availabilityNotice: string;
+  publicAddress: string | null;
 }
 export interface CoverageRequest {
   municipalityId: string;

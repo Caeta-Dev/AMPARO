@@ -130,4 +130,8 @@ O responsável compartilhou a saída dos comandos após os ajustes de acessibili
 
 Os tempos descrevem somente essa execução local. Os testes usam HTTP simulado e DOM emulado, sem comprovar conformidade WCAG ou comportamento em todas as tecnologias assistivas. Teste com leitor de tela, zoom de 200%, contraste medido, verificação completa por teclado e publicação permanecem pendentes.
 
+## Acesso opcional ao mapa por endereço
+
+Foi adicionado ao cartão público o endereço institucional publicado do NUDEM e o link “Pesquisar endereço no OpenStreetMap”. O link abre somente após a ação da pessoa, sem GPS, geocodificação automática ou envio de seleção ao provedor do mapa. A consulta externa recebe o endereço público da instituição e pode retornar resultados imprecisos; por isso não é apresentada como marcador confirmado nem como rota segura. A lista e a fonte oficial continuam disponíveis. O mapa integrado segue pendente de coordenadas verificadas e de seleção de tiles compatível com licença, privacidade e política de uso. O responsável apresentou build Angular concluído em 3,264 segundos, bundle inicial de 265,78 kB brutos e 18 testes aprovados, zero falhas, em 2,93 segundos. A revisão visual do link permanece pendente.
+
 Após a inclusão do NUDEM e do acesso à fonte oficial, o responsável apresentou `npm run build` concluído em 3,605 segundos, com bundle inicial de 265,21 kB brutos e transferência estimada de 72,81 kB. Também apresentou `npm test -- --watch=false` com um arquivo e 18 testes aprovados, zero falhas, duração total de 5,82 segundos. Essa execução inclui o teste do recorte público. O Codex não executou esses comandos; a revisão no navegador registrada acima ocorreu antes deste incremento.

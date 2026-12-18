@@ -18,6 +18,18 @@ import { Institution } from './catalog.models';
         }
       </ul>
       <p class="muted">{{ institution().availabilityNotice }}</p>
+      @if (!institution().isSynthetic && institution().publicAddress) {
+        <p class="small">Endereço institucional publicado: {{ institution().publicAddress }}</p>
+        <p>
+          <a
+            class="map-search-link"
+            [href]="mapSearchUrl(institution().publicAddress!)"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Pesquisar endereço no OpenStreetMap (abre em nova aba)</a
+          >
+        </p>
+      }
       <details>
         <summary>
           {{ institution().isSynthetic ? 'Origem deste exemplo' : 'Fonte e data de consulta' }}
@@ -45,6 +57,9 @@ import { Institution } from './catalog.models';
 export class InstitutionCard {
   readonly institution = input.required<Institution>();
   readonly labels = input.required<Record<string, string>>();
+  mapSearchUrl(address: string) {
+    return `https://www.openstreetmap.org/search?query=${encodeURIComponent(address)}`;
+  }
   modalityLabel(value: string) {
     return (
       ({ InPerson: 'Presencial', Remote: 'Remota', Hybrid: 'Híbrida' } as Record<string, string>)[
