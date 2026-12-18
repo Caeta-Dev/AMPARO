@@ -32,7 +32,11 @@ import { Institution } from './catalog.models';
           }}
         </p>
         @if (!institution().isSynthetic) {
-          <p class="source-reference">{{ institution().source.reference }}</p>
+          <p class="source-reference">
+            <a [href]="institution().source.reference" target="_blank" rel="noopener noreferrer"
+              >Consultar fonte oficial (abre em nova aba)</a
+            >
+          </p>
         }
       </details>
     </article>

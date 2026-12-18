@@ -58,13 +58,31 @@ public sealed class CatalogApiTests(CatalogApiFixture fixture) : IClassFixture<C
     }
 
     [Fact]
-    public async Task PublicCatalogDoesNotContainSyntheticInstitutions()
+    public async Task PublicCatalogContainsOnlyTheCuratedNudemRecord()
     {
-        using var response = await fixture.Client.GetAsync("/api/institutions");
+        using var response = await fixture.Client.GetAsync("/api/institutions?municipalityId=3304557&categoryId=juridico");
         response.EnsureSuccessStatusCode();
+        Assert.True(response.Headers.CacheControl?.NoStore);
         using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         Assert.False(json.RootElement.GetProperty("isSynthetic").GetBoolean());
-        Assert.Equal(0, json.RootElement.GetProperty("items").GetArrayLength());
+        var item = Assert.Single(json.RootElement.GetProperty("items").EnumerateArray());
+        Assert.Equal("nudem-rj", item.GetProperty("id").GetString());
+        Assert.False(item.GetProperty("isSynthetic").GetBoolean());
+        Assert.Equal("https://defensoria.rj.def.br/Cidadao/NUDEM", item.GetProperty("source").GetProperty("reference").GetString());
+        Assert.Equal("2026-12-17", item.GetProperty("source").GetProperty("consultedOn").GetString());
+        Assert.Equal("juridico", Assert.Single(item.GetProperty("offerings").EnumerateArray()).GetProperty("categoryId").GetString());
+        Assert.False(item.TryGetProperty("address", out _));
+        Assert.False(item.TryGetProperty("phone", out _));
+        Assert.DoesNotContain("demo-instituicao", json.RootElement.GetRawText());
+    }
+
+    [Fact]
+    public async Task PublicCatalogDoesNotClaimUnverifiedCategories()
+    {
+        using var response = await fixture.Client.GetAsync("/api/institutions?categoryId=psicossocial");
+        response.EnsureSuccessStatusCode();
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Empty(json.RootElement.GetProperty("items").EnumerateArray());
     }
 
     [Fact]

@@ -8,8 +8,11 @@ GET {{Amparo.Api_HostAddress}}/api/municipalities
 ###
 GET {{Amparo.Api_HostAddress}}/api/categories
 
-### Catálogo público vazio, aguardando validação das fontes
+### Catálogo público com NUDEM enquanto a fonte estiver no prazo de revisão
 GET {{Amparo.Api_HostAddress}}/api/institutions?municipalityId=3304557
+
+### Detalhe público com fonte oficial
+GET {{Amparo.Api_HostAddress}}/api/institutions/nudem-rj
 
 ### Dado fictício — demonstração
 GET {{Amparo.Api_HostAddress}}/api/demo/institutions?municipalityId=3304557&categoryId=juridico
@@ -32,7 +35,7 @@ Content-Type: application/json
   "categoryIds": ["juridico", "psicossocial", "qualificacao"]
 }
 
-### Catálogo público sem instituições reais. Três lacunas explícitas
+### Catálogo público: jurídico coberto pelo NUDEM, duas lacunas explícitas
 POST {{Amparo.Api_HostAddress}}/api/coverage/preview
 Content-Type: application/json
 

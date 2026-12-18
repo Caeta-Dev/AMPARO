@@ -39,15 +39,16 @@ public sealed class CoverageApiTests(CatalogApiFixture fixture) : IClassFixture<
     }
 
     [Fact]
-    public async Task PublicPreviewDoesNotUseDemoRecordsAndReturnsExplicitGaps()
+    public async Task PublicPreviewUsesOnlyCuratedNudemAndReturnsExplicitGaps()
     {
         using var response = await Post("/api/coverage/preview", CompleteRequest);
         response.EnsureSuccessStatusCode();
         using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         Assert.False(json.RootElement.GetProperty("isSynthetic").GetBoolean());
-        Assert.Equal(0, json.RootElement.GetProperty("alternatives").GetArrayLength());
-        Assert.Equal(3, json.RootElement.GetProperty("missingCategoryIds").GetArrayLength());
-        Assert.Equal(0, json.RootElement.GetProperty("coveredCategoryIds").GetArrayLength());
+        var best = Assert.Single(json.RootElement.GetProperty("alternatives").EnumerateArray());
+        Assert.Equal("nudem-rj", Assert.Single(best.GetProperty("institutions").EnumerateArray()).GetProperty("id").GetString());
+        Assert.Equal("juridico", Assert.Single(json.RootElement.GetProperty("coveredCategoryIds").EnumerateArray()).GetString());
+        Assert.Equal(new[] { "psicossocial", "qualificacao" }, json.RootElement.GetProperty("missingCategoryIds").EnumerateArray().Select(x => x.GetString()));
         Assert.DoesNotContain("demo-instituicao", json.RootElement.GetRawText());
     }
 

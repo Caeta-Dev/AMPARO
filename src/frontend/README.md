@@ -1,6 +1,6 @@
 # AMPARO — interface
 
-SPA Angular 22 gerada com CLI 22.0.0. A instalação foi confirmada pelo responsável. A interface de SOS, seleção de apoio, lista e cobertura está implementada. O responsável apresentou build de produção concluído e 17 testes aprovados após os ajustes de acessibilidade. Há revisão parcial no navegador registrada. A avaliação completa de acessibilidade e a publicação permanecem pendentes.
+SPA Angular 22 gerada com CLI 22.0.0. A instalação foi confirmada pelo responsável. A interface de SOS, seleção de apoio, lista e cobertura está implementada. O responsável apresentou build de produção concluído e 18 testes aprovados após a inclusão do primeiro registro público. Há revisão parcial no navegador registrada. A avaliação completa de acessibilidade e a publicação permanecem pendentes.
 
 ## Comandos
 
@@ -22,7 +22,7 @@ dotnet run --project src/backend/Amparo.Api/Amparo.Api.csproj --no-build --launc
 
 O proxy de desenvolvimento encaminha `/api/**` à API local. Não é configuração de produção.
 
-O modo público é o padrão e ainda não tem instituições reais. Para explorar os exemplos, escolher Demonstração, Rio de Janeiro e as categorias desejadas. Todos os registros de demonstração são fictícios.
+O modo público é o padrão e contém o NUDEM como primeiro registro institucional com fonte oficial, em apoio jurídico presencial. Para explorar combinações com modelos sintéticos, escolher Demonstração, Rio de Janeiro e as categorias desejadas. Todos os registros de demonstração são fictícios. O responsável confirmou o novo build de produção e 18 testes aprovados após a inclusão do NUDEM.
 
 ## Dependências
 

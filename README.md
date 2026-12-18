@@ -17,7 +17,7 @@ A solução `Amparo.sln` inclui os quatro projetos do backend e os dois projetos
 
 A API oferece `GET /health` usando os health checks do ASP.NET Core. A resposta esperada é HTTP 200 com corpo `Healthy`, sem detalhes internos. O endpoint verifica somente a execução da aplicação, sem verificar catálogo, banco ou serviços externos.
 
-O catálogo inicial implementa município, categorias, ofertas, metadados de origem e filtros. As rotas `/api/demo` usam três instituições fictícias identificadas. O catálogo público permanece sem instituições reais, aguardando validação das fontes.
+O catálogo inicial implementa município, categorias, ofertas, metadados de origem e filtros. As rotas `/api/demo` usam três instituições fictícias identificadas. O catálogo público inclui um primeiro registro institucional, o NUDEM da Defensoria Pública do RJ, para apoio jurídico presencial no município-piloto. A fonte foi consultada no portal oficial, mas isso não confirma funcionamento ou disponibilidade em tempo real. Consulte [a curadoria e suas limitações](docs/catalogo-inicial.md).
 
 O motor de cobertura está implementado em `POST /api/coverage/preview` e `POST /api/demo/coverage/preview`, com combinações de até três instituições, categorias cobertas, lacunas e modalidade opcional. O responsável confirmou build e testes sem falhas neste incremento. Consulte [contrato, decisões e exemplos do motor](docs/motor-cobertura.md).
 
@@ -70,6 +70,6 @@ Encerrar a API com Ctrl+C no terminal que executou `dotnet run`. A execução HT
 - [Proposta de negócio](docs/amparo-proposta-negocio.html)
 - [Instruções do projeto](AGENTS.md)
 
-O catálogo inicial, o motor de cobertura e a primeira interface com SOS e lista foram validados pelo responsável com build e testes. Também há consultas HTTP e revisão parcial no navegador registradas. Permanecem pendentes mapa, instituições reais validadas, Rede, Recomeço, revisão completa de acessibilidade e publicação.
+O responsável validou a inclusão do NUDEM com `dotnet build Amparo.sln` concluído em 14,7 segundos, `dotnet test Amparo.sln --no-build` com 93 testes aprovados, zero falhas e zero ignorados, e build do frontend concluído em 3,605 segundos com 18 testes aprovados. Também apresentou `GET /api/institutions` com HTTP 200 e `nudem-rj` como único registro público, acompanhado de fonte, apoio jurídico presencial e aviso para confirmar condições. Permanecem pendentes mapa, ampliação e confirmação operacional do catálogo, Rede, Recomeço, revisão completa de acessibilidade e publicação.
 
-A entrega ainda precisa da validação do frontend, dos demais módulos P0, das fontes, da documentação oficial de submissão, da declaração consolidada de dependências e uso de IA, do pitch e da validação da hospedagem HostGator. A implementação contou com auxílio do Codex.
+A entrega ainda precisa da validação deste incremento, dos demais módulos P0, das fontes antes da publicação, da documentação oficial de submissão, da declaração consolidada de dependências e uso de IA, do pitch e da validação da hospedagem HostGator. A implementação contou com auxílio do Codex.

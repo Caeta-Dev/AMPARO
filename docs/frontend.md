@@ -4,7 +4,7 @@
 
 O frontend foi gerado em `src/frontend` e o `package.json` contém Angular 22. Foram conferidas localmente as versões Node 26.15.0 e npm 11.21.3. Node 26 está na faixa compatível com Angular 22, conforme a [tabela oficial](https://angular.dev/reference/versions).
 
-A instalação das dependências foi confirmada pelo responsável. A primeira interface está implementada, com build de produção e 17 testes aprovados na execução apresentada pelo responsável, além da revisão parcial no navegador registrada abaixo. A conclusão da avaliação visual e de acessibilidade permanece pendente. Nenhuma dependência adicional foi instalada pelo Codex.
+A instalação das dependências foi confirmada pelo responsável. A primeira interface está implementada, com build de produção e 18 testes aprovados na execução mais recente apresentada pelo responsável, além da revisão parcial no navegador registrada abaixo. A conclusão da avaliação visual e de acessibilidade permanece pendente. Nenhuma dependência adicional foi instalada pelo Codex.
 
 ## Preparação
 
@@ -46,7 +46,7 @@ Não foram adicionados GPS, formulários de relato, texto livre, uploads, storag
 
 ## Validação posterior
 
-Foram preparados testes Vitest com HTTP simulado para estado público inicial, controles fechados, envio do formulário, modo demonstrativo, catálogo público vazio, invalidação de resultados, cancelamento de consulta, mistura sintética, falha de rede e recuperação de erro. Esses testes não foram executados pelo Codex.
+Foram preparados testes Vitest com HTTP simulado para estado público inicial, controles fechados, envio do formulário, modo demonstrativo, resultado público vazio quando o filtro não tem registros, invalidação de resultados, cancelamento de consulta, mistura sintética, falha de rede e recuperação de erro. O teste do NUDEM verifica a apresentação da instituição e o link da fonte oficial. O responsável apresentou uma nova execução com 18 testes aprovados, incluindo esse teste.
 
 Na pasta `src/frontend`, executar manualmente os comandos abaixo no Git Bash.
 
@@ -71,7 +71,7 @@ Abrir `http://127.0.0.1:4200`. O backend precisa estar em execução para carreg
 
 Verificar manualmente o percurso abaixo.
 
-1. No modo público, selecionar Rio de Janeiro e jurídico. O resultado deve ter zero alternativas e explicar a limitação do catálogo, sem afirmar inexistência real de serviço.
+1. No modo público, selecionar Rio de Janeiro e jurídico. O resultado deve apresentar o NUDEM, a fonte oficial e a orientação para confirmar condições. Com outra categoria sem registro, o resultado deve indicar lacuna sem afirmar inexistência real de serviço.
 2. Trocar para demonstração e confirmar que a seleção anterior foi apagada.
 3. Selecionar Rio de Janeiro, jurídico, psicossocial e qualificação. A primeira alternativa deve conter A+B, com três categorias cobertas e marcação fictícia. A lista de instituições compatíveis inclui também C, pois participa das demais alternativas.
 4. Adicionar proteção e verificar a lacuna correspondente. Alterar seleção deve ocultar imediatamente o resultado anterior até nova consulta.
@@ -88,7 +88,7 @@ O responsável iniciou a aplicação e autorizou a inspeção da aba local. O Co
 
 - A demonstração com jurídico, psicossocial e qualificação retornou A+B na primeira alternativa, com três categorias cobertas, sete alternativas e três instituições distintas na lista.
 - Alterar a seleção removeu o resultado anterior. Incluir proteção e consultar novamente mostrou cobertura de três entre quatro categorias, com proteção como lacuna.
-- Trocar para o modo público limpou município, categorias e resultados. A consulta pública por jurídico apresentou zero alternativas e explicou a limitação do catálogo, sem afirmar inexistência real de serviços.
+- Trocar para o modo público limpou município, categorias e resultados. Na revisão anterior à inclusão do NUDEM, a consulta pública por jurídico apresentou zero alternativas e explicou a limitação do catálogo. Esse resultado histórico não descreve o seed atual.
 - O cabeçalho e os canais oficiais foram inspecionados na largura padrão e em uma viewport de 390 por 844 pixels. Na largura estreita, a área útil e a largura do conteúdo mediram 375 pixels, sem rolagem horizontal nos estados inspecionados.
 - Houve uma verificação pontual de foco por teclado entre links. Não equivale à validação de toda a jornada por teclado ou leitor de tela.
 - A viewport foi restaurada e a aba foi deixada no modo público, com seleção e resultados limpos. Nenhum link telefônico foi acionado.
@@ -129,3 +129,5 @@ O responsável compartilhou a saída dos comandos após os ajustes de acessibili
 | Isolamento e falhas | Testes aprovados para troca de modo, resposta incompatível, cancelamento, erro de rede e recuperação |
 
 Os tempos descrevem somente essa execução local. Os testes usam HTTP simulado e DOM emulado, sem comprovar conformidade WCAG ou comportamento em todas as tecnologias assistivas. Teste com leitor de tela, zoom de 200%, contraste medido, verificação completa por teclado e publicação permanecem pendentes.
+
+Após a inclusão do NUDEM e do acesso à fonte oficial, o responsável apresentou `npm run build` concluído em 3,605 segundos, com bundle inicial de 265,21 kB brutos e transferência estimada de 72,81 kB. Também apresentou `npm test -- --watch=false` com um arquivo e 18 testes aprovados, zero falhas, duração total de 5,82 segundos. Essa execução inclui o teste do recorte público. O Codex não executou esses comandos; a revisão no navegador registrada acima ocorreu antes deste incremento.

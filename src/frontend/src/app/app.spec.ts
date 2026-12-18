@@ -212,6 +212,34 @@ describe('Jornada de apoio', () => {
     );
   });
 
+  it('mostra o recorte público e abre somente a fonte oficial registrada', () => {
+    app.changeMunicipality('3304557');
+    app.toggleCategory('juridico');
+    app.search();
+    const publicInstitution: Institution = {
+      ...institution(false),
+      id: 'nudem-rj',
+      name: 'NUDEM — Defensoria Pública do Estado do Rio de Janeiro',
+      source: {
+        title: 'NUDEM — Defensoria Pública do Estado do Rio de Janeiro',
+        reference: 'https://defensoria.rj.def.br/Cidadao/NUDEM',
+        consultedOn: '2026-12-17',
+        license: 'Licença de conteúdo não informada',
+      },
+      availabilityNotice: 'Confirme condições com a instituição.',
+    };
+    const publicPreview = preview(false);
+    publicPreview.alternatives[0].institutions = [publicInstitution];
+    http.expectOne('/api/coverage/preview').flush(publicPreview);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.textContent).toContain('NUDEM — Defensoria Pública');
+    expect(element.textContent).not.toContain('Dado fictício — demonstração');
+    const link = element.querySelector<HTMLAnchorElement>('.institution-card .source-reference a');
+    expect(link?.href).toBe('https://defensoria.rj.def.br/Cidadao/NUDEM');
+    expect(link?.rel).toContain('noreferrer');
+  });
+
   it('limpa resultados quando muda a seleção', () => {
     chooseDemo();
     app.search();

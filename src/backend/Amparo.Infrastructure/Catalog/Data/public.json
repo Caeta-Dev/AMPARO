@@ -9,5 +9,24 @@
     { "id": "assistencia-social", "label": "Assistência social" },
     { "id": "qualificacao", "label": "Qualificação" }
   ],
-  "institutions": []
+  "institutions": [
+    {
+      "id": "nudem-rj",
+      "name": "NUDEM — Defensoria Pública do Estado do Rio de Janeiro",
+      "municipalityId": "3304557",
+      "isSynthetic": false,
+      "status": "Published",
+      "confirmation": "Confirmed",
+      "confirmedOn": "2026-12-17",
+      "source": {
+        "title": "NUDEM — Defensoria Pública do Estado do Rio de Janeiro",
+        "reference": "https://defensoria.rj.def.br/Cidadao/NUDEM",
+        "consultedOn": "2026-12-17",
+        "license": "Licença de conteúdo não informada; somente fatos institucionais resumidos com atribuição."
+      },
+      "offerings": [
+        { "categoryId": "juridico", "municipalityIds": ["3304557"], "modality": "InPerson" }
+      ]
+    }
+  ]
 }

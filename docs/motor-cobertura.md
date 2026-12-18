@@ -38,7 +38,7 @@ O envelope informa `isSynthetic`, `demonstrationLabel`, `municipalityId`, `refer
 
 As categorias cobertas e lacunas do envelope correspondem à primeira alternativa da ordenação. Cada alternativa também informa suas próprias categorias cobertas e lacunas, `coveredCount`, classificação sintética e instituições com metadados de origem.
 
-Quando não há combinação, `alternatives` e `coveredCategoryIds` ficam vazios e todas as categorias solicitadas aparecem em `missingCategoryIds`. Isso inclui o catálogo público atual, que ainda não tem instituições reais validadas. Ausência no catálogo não comprova inexistência de serviços.
+Quando não há combinação, `alternatives` e `coveredCategoryIds` ficam vazios e todas as categorias solicitadas aparecem em `missingCategoryIds`. O catálogo público atual tem o NUDEM como primeiro registro, limitado a apoio jurídico presencial; outras categorias permanecem como lacunas neste recorte. Ausência no catálogo não comprova inexistência de serviços.
 
 Se quatro categorias dependerem de quatro instituições diferentes, nenhuma alternativa cobre as quatro, pois cada alternativa contém no máximo três instituições. O resumo conserva a lacuna da primeira alternativa, mesmo que a união de todas as instituições do catálogo pudesse cobrir a seleção.
 
@@ -85,4 +85,4 @@ $publicPreview = Invoke-RestMethod -Uri 'http://localhost:5164/api/coverage/prev
 $publicPreview | ConvertTo-Json -Depth 10
 ```
 
-A primeira alternativa demonstrativa deve conter A+B e `coveredCount=3`, sem lacunas. A prévia pública deve apresentar lista de alternativas vazia e as três categorias como lacunas.
+A primeira alternativa demonstrativa deve conter A+B e `coveredCount=3`, sem lacunas. A prévia pública, enquanto a fonte do NUDEM estiver no prazo de revisão, deve apresentar o NUDEM cobrindo jurídico e manter psicossocial e qualificação como lacunas.

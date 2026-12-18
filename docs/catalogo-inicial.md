@@ -1,16 +1,26 @@
 # Catálogo inicial
 
-Este incremento implementa a consulta de catálogo por município e categoria. O [motor de cobertura](motor-cobertura.md) foi implementado em incremento posterior, com build, testes e cenário HTTP demonstrativo confirmados pelo responsável. A [primeira interface com SOS e lista](frontend.md) foi implementada em outro incremento e aguarda validação. O mapa permanece pendente.
+Este incremento implementa a consulta de catálogo por município e categoria. O [motor de cobertura](motor-cobertura.md) foi implementado em incremento posterior, com build, testes e cenário HTTP demonstrativo confirmados pelo responsável. A [primeira interface com SOS e lista](frontend.md) foi implementada em outro incremento e teve build e 17 testes confirmados pelo responsável. O mapa permanece pendente.
 
 ## Dados e origem
 
 `public.json` e `demo.json` são recursos JSON separados, incorporados à biblioteca Infrastructure. Não há leitura de arquivo ou URL indicada pelo visitante, escrita em disco, banco de dados ou persistência de consultas.
 
-O município-piloto é Rio de Janeiro, RJ, código 3304557, conferido na [API de localidades do IBGE](https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3304557). Foram utilizados apenas código, nome e UF. Licença específica do conjunto de localidades ainda não foi registrada. Nenhuma instituição real foi importada e a validação de fontes institucionais continua pendente.
+O município-piloto é Rio de Janeiro, RJ, código 3304557, conferido na [API de localidades do IBGE](https://servicodados.ibge.gov.br/api/v1/localidades/municipios/3304557). Foram utilizados apenas código, nome e UF. Licença específica do conjunto de localidades ainda não foi registrada.
 
 As categorias iniciais são jurídico, psicossocial, proteção, assistência social e qualificação, derivadas da especificação do projeto. As categorias proteção e assistência social não têm instituições no seed demonstrativo, permitindo exercitar resultados vazios. Ausência no catálogo não significa inexistência do serviço.
 
-O catálogo público contém município e categorias, com lista vazia de instituições. Isso é uma resposta válida e não indica falha de integração. Novas instituições reais dependem da validação individual da fonte, licença, abrangência e campos públicos autorizados.
+O catálogo público contém município, categorias e o primeiro registro institucional descrito abaixo. Uma seleção sem registros continua sendo resposta válida e não indica falha de integração. Novas instituições dependem da validação individual da fonte, licença, abrangência e campos públicos autorizados.
+
+### Primeiro registro público: NUDEM
+
+O NUDEM é um núcleo da Defensoria Pública do Estado do Rio de Janeiro voltado à defesa dos direitos das mulheres. Em 17/12/2026, a página [NUDEM — atendimento ao cidadão](https://defensoria.rj.def.br/Cidadao/NUDEM) foi consultada para confirmar o nome institucional e a atuação jurídica. A [página oficial de atendimento a mulheres em situação de violência doméstica](https://www.defensoria.rj.def.br/Cidadao/atendimento-vitimas-violencia-domestica) identifica o NUDEM como opção de atendimento. O registro foi transformado manualmente, sem cópia de texto editorial, em uma oferta `juridico` e `InPerson` no município do Rio de Janeiro.
+
+O nome, a finalidade e o endereço público institucional foram cruzados com a página do NUDEM e uma [publicação recente da própria Defensoria](https://www.defensoria.rj.def.br/noticia/detalhes/32637-DPRJ-reune-rede-de-apoio-e-apresenta-atuacao-do-NUDEM-no-combate-a-violencia-contra-a-mulher). O endereço não está no modelo de dados atual e, portanto, não é distribuído pela API. A categoria `protecao` não foi atribuída: atuação jurídica relativa a medidas protetivas não equivale a promessa de proteção imediata. Também não foram atribuídas categorias psicossocial, assistência social ou qualificação.
+
+A [página de termos de uso da Defensoria](https://www.defensoria.rj.def.br/institucional/termos-de-uso) não declara licença específica para reutilização do conteúdo editorial. O campo `license` registra essa ausência explicitamente. Apenas fatos institucionais curtos foram resumidos com atribuição e referência oficial; não foram reproduzidos textos, imagens ou bases de dados. Não há telefone, e-mail pessoal, horário, coordenada, vaga ou disponibilidade no seed nem na resposta. `Confirmed` e `confirmedOn` representam revisão editorial da fonte nesta data, não contato direto com o serviço nem confirmação operacional. A interface orienta a confirmar condições com a instituição.
+
+O registro entra no catálogo público separado dos três modelos fictícios. Pela regra de revisão configurada, sai automaticamente das respostas após 30 dias sem atualização da fonte e da data de confirmação editorial. O prazo técnico não substitui nova verificação de informação crítica antes da publicação do protótipo.
 
 O catálogo de demonstração contém três modelos elaborados para o AMPARO.
 
@@ -30,7 +40,7 @@ Datas e estados de confirmação nos registros sintéticos são valores fixos do
 | --- | --- |
 | /api/municipalities | Município-piloto configurado |
 | /api/categories | Categorias fechadas |
-| /api/institutions | Instituições públicas elegíveis, inicialmente nenhuma |
+| /api/institutions | Instituições públicas elegíveis; neste recorte, NUDEM para apoio jurídico |
 | /api/institutions/{id} | Detalhe público elegível ou 404 |
 | /api/demo/municipalities | Município usado na demonstração |
 | /api/demo/categories | Categorias usadas na demonstração |
@@ -61,9 +71,11 @@ O incremento cobre RN-03 a RN-07 na parte da API e oferece uma base textual para
 
 Os testes preparados cobrem elegibilidade, prazo de revisão, isolamento dos catálogos, filtros pela abrangência da oferta, desempate estável por id, ausência de resultados, dados fictícios marcados, fontes, respostas 400/404 e health check. Os testes HTTP iniciam Kestrel em porta dinâmica de loopback e encerram a aplicação ao terminar. Não há dependência nova de pacote.
 
-O responsável apresentou as saídas de duas consultas HTTP manuais. `/api/institutions` retornou `isSynthetic=false` e lista vazia. `/api/demo/institutions?categoryId=juridico` retornou as instituições A e C, com marcação fictícia, fontes locais e ofertas esperadas.
+Antes da inclusão do NUDEM, o responsável apresentou duas consultas HTTP manuais. `/api/institutions` retornou `isSynthetic=false` e lista vazia; esse resultado não descreve mais o seed atual. `/api/demo/institutions?categoryId=juridico` retornou as instituições A e C, com marcação fictícia, fontes locais e ofertas esperadas. Após a inclusão, apresentou `GET /api/institutions` com HTTP 200 e apenas `nudem-rj`, classificado como público, com fonte oficial, data de consulta, apoio jurídico presencial e aviso para confirmar condições. A resposta incluiu `Cache-Control: no-store,no-cache`.
 
 O responsável apresentou `dotnet build Amparo.sln` concluído com sucesso em 12,1 segundos e `dotnet test Amparo.sln --no-build` com 42 testes aprovados, zero falhas e zero ignorados, em 5,5 segundos. Também confirmou a API iniciada na porta 5164 em Development. A execução HTTP local e os testes de integração emitiram o aviso de porta HTTPS não determinada. HTTPS e hospedagem continuam sem validação.
+
+Após a inclusão do NUDEM, o responsável apresentou novo `dotnet build Amparo.sln` concluído em 14,7 segundos e `dotnet test Amparo.sln --no-build` com 93 testes aprovados, zero falhas e zero ignorados, em 7,0 segundos. Os testes incluem a resposta pública do catálogo e a prévia de cobertura com jurídico coberto e lacunas explícitas. O perfil HTTP dos testes ainda emite aviso de porta HTTPS não determinada. O Codex não executou esses comandos.
 
 Conforme o fluxo combinado, os comandos de verificação são executados pelo responsável na raiz do projeto, após encerrar qualquer instância anterior da API.
 
@@ -81,6 +93,6 @@ Invoke-RestMethod -Uri "$baseUri/api/demo/institutions?municipalityId=3304557&ca
 Invoke-RestMethod -Uri "$baseUri/api/institutions" | ConvertTo-Json -Depth 8
 ```
 
-O primeiro resultado deve trazer A e C, com marcação fictícia e fontes locais. O segundo deve trazer `isSynthetic=false` e `items=[]`. Exemplos adicionais estão em `src/backend/Amparo.Api/Amparo.Api.http`.
+O primeiro resultado deve trazer A e C, com marcação fictícia e fontes locais. O segundo deve trazer `isSynthetic=false` e apenas `nudem-rj`, enquanto a fonte estiver dentro do prazo de revisão configurado. Exemplos adicionais estão em `src/backend/Amparo.Api/Amparo.Api.http`.
 
 Nenhuma operação de Git ou alteração de DeployLab, Dockerfile ou Compose faz parte deste incremento.
