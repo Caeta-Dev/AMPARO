@@ -1,14 +1,15 @@
 import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CatalogApi } from './catalog-api';
-import { CatalogMode, Category, CoveragePreview, Modality, Municipality } from './catalog.models';
+import { CatalogMode, Category, CoveragePreview, Institution, Modality, Municipality } from './catalog.models';
 import { InstitutionCard } from './institution-card';
+import { InstitutionMap } from './institution-map';
 import { Recomeco } from './recomeco';
 import { DemoNetworkRecord, DemoNetworkState } from './catalog-api';
 
 @Component({
   selector: 'app-root',
-  imports: [InstitutionCard, Recomeco],
+  imports: [InstitutionCard, InstitutionMap, Recomeco],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -68,6 +69,13 @@ export class App implements OnInit {
       this.result()?.alternatives.flatMap((alternative) => alternative.institutions) ?? [];
     return [...new Map(records.map((record) => [record.id, record])).values()];
   });
+  readonly mappedInstitutions = computed(() => this.institutions().filter(
+    (institution) => !institution.isSynthetic && !!institution.publicLocation &&
+      Number.isFinite(institution.publicLocation.latitude) &&
+      Number.isFinite(institution.publicLocation.longitude) &&
+      institution.publicLocation.latitude >= -90 && institution.publicLocation.latitude <= 90 &&
+      institution.publicLocation.longitude >= -180 && institution.publicLocation.longitude <= 180,
+  ));
   readonly categoryDescriptions: Record<string, string> = {
     juridico: 'Direitos e orientação jurídica',
     psicossocial: 'Escuta e acompanhamento',

@@ -81,6 +81,11 @@ public sealed class CatalogApiTests(CatalogApiFixture fixture) : IClassFixture<C
         Assert.Equal("2026-12-17", item.GetProperty("source").GetProperty("consultedOn").GetString());
         Assert.Equal("juridico", Assert.Single(item.GetProperty("offerings").EnumerateArray()).GetProperty("categoryId").GetString());
         Assert.Equal("Avenida Marechal Câmara, 271, Centro, Rio de Janeiro, RJ", item.GetProperty("publicAddress").GetString());
+        var location = item.GetProperty("publicLocation");
+        Assert.Equal(-22.907662638811, location.GetProperty("latitude").GetDouble(), 8);
+        Assert.Equal(-43.170380270002, location.GetProperty("longitude").GetDouble(), 8);
+        Assert.Equal("CC BY 4.0 — Prefeitura da Cidade do Rio de Janeiro, Instituto Pereira Passos",
+            location.GetProperty("source").GetProperty("license").GetString());
         Assert.False(item.TryGetProperty("phone", out _));
         Assert.DoesNotContain("demo-instituicao", json.RootElement.GetRawText());
     }
@@ -112,6 +117,7 @@ public sealed class CatalogApiTests(CatalogApiFixture fixture) : IClassFixture<C
             Assert.Equal("2026-12-16", item.GetProperty("source").GetProperty("consultedOn").GetString());
             Assert.False(item.TryGetProperty("address", out _));
             Assert.Equal(JsonValueKind.Null, item.GetProperty("publicAddress").ValueKind);
+            Assert.Equal(JsonValueKind.Null, item.GetProperty("publicLocation").ValueKind);
             Assert.False(item.TryGetProperty("phone", out _));
         }
     }

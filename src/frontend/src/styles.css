@@ -767,3 +767,42 @@ summary::marker {
     transform: none;
   }
 }
+/* Mapa institucional sob demanda; a lista textual continua disponível sem tiles. */
+.map-panel {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid #d8d2ce;
+  border-radius: 1rem;
+  background: #fffdfa;
+}
+.map-panel h3 { margin: 0.25rem 0 0.5rem; }
+.map-privacy, .map-unavailable, .map-error {
+  padding: 0.8rem 1rem;
+  border-left: 3px solid #76506d;
+  background: #f5f0f4;
+  color: #332432;
+  font-size: 0.9rem;
+}
+.map-load-button {
+  min-height: 2.75rem;
+  margin: 0.4rem 0;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #56344f;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.map-load-button:hover { background: #40263a; }
+.map-load-button:focus-visible { outline: 3px solid #162b48; outline-offset: 3px; }
+.map-loading { min-height: 2rem; }
+.map-sources { margin: 0.5rem 0 1rem; padding-left: 1.25rem; font-size: 0.82rem; }
+.map-sources a { color: #332432; }
+.institution-map { width: 100%; height: 22rem; border-radius: 0.65rem; background: #eeeae5; }
+.institution-map:focus-visible { outline: 3px solid #162b48; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .map-panel { padding: 1rem; }
+  .institution-map { height: 18rem; }
+}
