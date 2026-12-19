@@ -4,7 +4,7 @@
     ><span class="brand-symbol" aria-hidden="true">a</span>AMPARO</a
   >
   <nav aria-label="Navegação principal">
-    <a href="#busca">Encontrar apoio</a><a href="#recomeco">Recomeço</a><a href="#sobre">Sobre o projeto</a>
+    <a href="#busca">Encontrar apoio</a><a href="#recomeco">Recomeço</a><a href="#rede">Rede (demo)</a><a href="#sobre">Sobre o projeto</a>
   </nav>
   <span class="prototype">Protótipo independente</span>
 </header>
@@ -341,6 +341,60 @@
   </div>
 
   <app-recomeco />
+
+  <section class="about-panel network-panel" id="rede" aria-labelledby="network-title">
+    <header class="network-heading">
+      <div>
+        <p class="eyebrow">AMPARO REDE · SANDBOX</p>
+        <h2 id="network-title">Demonstração de apoio em rede</h2>
+        <p class="network-intro"><strong>Dado fictício — demonstração.</strong> Modelos fechados, sem cadastro de pessoas, contato ou atendimento real. O estado é temporário nesta sessão.</p>
+      </div>
+      @if (!networkState()) {
+        <button class="primary-button network-open" type="button" (click)="loadNetwork()">Abrir demonstração</button>
+      } @else {
+        <span class="network-session-label">Sessão de demonstração ativa</span>
+      }
+    </header>
+    @if (networkError()) { <p class="network-feedback network-error" role="alert">{{ networkError() }}</p> }
+    @if (networkMessage()) { <p class="network-feedback network-success" role="status">{{ networkMessage() }}</p> }
+    @if (networkState(); as network) {
+      <fieldset class="category-group network-templates">
+        <legend>Submeter modelo fictício à moderação simulada</legend>
+        <div class="network-template-grid">
+          @for (template of network.templates; track template.id) {
+            <button class="network-template" type="button" (click)="submitNetwork(template.templateId)">
+              <strong>{{ template.label }}</strong>
+              <span>{{ template.supportType }}</span>
+              <span class="network-template-action">Enviar para moderação <span aria-hidden="true">→</span></span>
+            </button>
+          }
+        </div>
+      </fieldset>
+      <div class="network-records-heading">
+        <h3>Registros desta sessão</h3>
+        <span>{{ network.records.length }} {{ network.records.length === 1 ? 'registro' : 'registros' }}</span>
+      </div>
+      @if (!network.records.length) {
+        <p class="network-empty">Nenhum modelo submetido nesta sessão. Escolha um modelo acima para começar.</p>
+      }
+      @for (record of network.records; track record.id) {
+        <article class="network-record" [attr.data-status]="record.status">
+          <div class="network-record-heading">
+            <strong>{{ record.label }}</strong>
+            <span class="network-status">{{ networkStatusLabel(record.status) }}</span>
+          </div>
+          <p>{{ record.supportType }} <span aria-hidden="true">·</span> Dado fictício</p>
+          @if (record.status === 'Pending') {
+            <div class="network-actions" role="group" aria-label="Ações simuladas de moderação">
+              <button class="network-action approve" type="button" (click)="decideNetwork(record.id, 'Approved')">Aprovar</button>
+              <button class="network-action" type="button" (click)="decideNetwork(record.id, 'Rejected')">Rejeitar</button>
+              <button class="network-action" type="button" (click)="decideNetwork(record.id, 'Suspended')">Suspender</button>
+            </div>
+          }
+        </article>
+      }
+    }
+  </section>
 
   <section class="about-panel" id="sobre" aria-labelledby="about-title">
     <p class="eyebrow">Sobre o AMPARO</p>

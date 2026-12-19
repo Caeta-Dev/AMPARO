@@ -27,6 +27,8 @@ A primeira interface Angular está implementada em `src/frontend`, com canais of
 
 O mural Amparo Recomeço foi adicionado à interface com três oportunidades estritamente fictícias, filtro fechado por modalidade e nenhuma candidatura. O responsável apresentou build de produção concluído em 2,701 segundos. A primeira execução dos 19 testes teve 18 aprovações e uma falha em uma asserção que abrangia a página inteira; após restringi-la ao resultado público, o responsável informou que a nova execução passou sem falhas. A saída completa dessa segunda execução não foi compartilhada.
 
+O Amparo Rede recebeu uma primeira fatia demonstrativa: três modelos sintéticos fechados, submissão e moderação simuladas por estados predefinidos, com estado transitório no servidor associado à sessão. Não há texto livre, contato, cadastro real ou persistência. Build e testes deste incremento aguardam execução manual pelo responsável. Consulte [limites e rotas da Rede demonstrativa](docs/rede-demo.md).
+
 O formulário recebeu correção da orientação de município e ajustes de acessibilidade, com instruções associadas aos controles, status de seleção alterada, acesso por teclado ao resultado e preservação do foco durante a consulta. Os testes de regressão estão incluídos nos 17 testes aprovados na execução apresentada pelo responsável. A avaliação completa de acessibilidade permanece pendente.
 
 Os templates de previsão do tempo, classes vazias e testes vazios foram substituídos pela implementação e pelos testes do catálogo. Consulte [o escopo, os contratos e as limitações do catálogo inicial](docs/catalogo-inicial.md).

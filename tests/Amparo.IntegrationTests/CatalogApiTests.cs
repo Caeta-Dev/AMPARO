@@ -12,6 +12,7 @@ public sealed class CatalogApiFixture : IAsyncLifetime
 {
     private WebApplication? application;
     public HttpClient Client { get; private set; } = null!;
+    public Uri BaseAddress { get; private set; } = null!;
 
     public async Task InitializeAsync()
     {
@@ -21,11 +22,19 @@ public sealed class CatalogApiFixture : IAsyncLifetime
         await application.StartAsync().WaitAsync(TimeSpan.FromSeconds(20));
         var addresses = application.Services.GetRequiredService<IServer>()
             .Features.Get<IServerAddressesFeature>()!.Addresses;
+        BaseAddress = new Uri(addresses.Single());
         Client = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
         {
-            BaseAddress = new Uri(addresses.Single()), Timeout = TimeSpan.FromSeconds(10)
+            BaseAddress = BaseAddress, Timeout = TimeSpan.FromSeconds(10)
         };
     }
+
+    public HttpClient CreateSessionClient() => new(new HttpClientHandler
+    {
+        AllowAutoRedirect = false,
+        UseCookies = true,
+        CookieContainer = new System.Net.CookieContainer()
+    }) { BaseAddress = BaseAddress, Timeout = TimeSpan.FromSeconds(10) };
 
     public async Task DisposeAsync()
     {

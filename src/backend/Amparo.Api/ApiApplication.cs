@@ -15,6 +15,17 @@ public static class ApiApplication
         });
         builder.Services.AddControllers();
         builder.Services.AddHealthChecks();
+        builder.Services.AddDistributedMemoryCache();
+        builder.Services.AddSession(options =>
+        {
+            options.Cookie.Name = "amparo.demo";
+            options.Cookie.HttpOnly = true;
+            options.Cookie.IsEssential = false;
+            options.Cookie.SameSite = SameSiteMode.Strict;
+            options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+            options.IdleTimeout = TimeSpan.FromMinutes(20);
+        });
+        builder.Services.AddSingleton<Amparo.Api.Demo.DemoNetworkStore>();
         builder.Services.AddOpenApi();
         builder.Services.AddProblemDetails();
         builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
@@ -36,6 +47,7 @@ public static class ApiApplication
         if (app.Environment.IsDevelopment())
             app.MapOpenApi();
         app.UseHttpsRedirection();
+        app.UseSession();
         app.UseAuthorization();
         app.MapControllers();
         app.MapHealthChecks("/health");

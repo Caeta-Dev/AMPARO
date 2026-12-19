@@ -14,6 +14,20 @@ import {
 export class CatalogApi {
   private readonly http = inject(HttpClient);
 
+  network() {
+    return this.http.get<DemoNetworkState>('/api/demo/network', { withCredentials: true });
+  }
+
+  submitNetwork(templateId: string) {
+    return this.http.post<DemoNetworkState>('/api/demo/network/submissions', { templateId }, { withCredentials: true });
+  }
+
+  decideNetwork(id: string, decision: 'Approved' | 'Rejected' | 'Suspended') {
+    return this.http.post<{ isSynthetic: boolean; status: string }>(
+      `/api/demo/network/submissions/${encodeURIComponent(id)}/decision`, { decision }, { withCredentials: true },
+    );
+  }
+
   options(mode: CatalogMode) {
     const path = this.path(mode);
     return forkJoin({
@@ -70,4 +84,19 @@ export class CatalogApi {
   private path(mode: CatalogMode) {
     return mode === 'demo' ? '/api/demo' : '/api';
   }
+}
+
+export interface DemoNetworkRecord {
+  id: string;
+  templateId: string;
+  label: string;
+  supportType: string;
+  status: 'Pending' | 'Approved' | 'Rejected' | 'Suspended';
+}
+
+export interface DemoNetworkState {
+  isSynthetic: true;
+  demonstrationLabel: string;
+  templates: DemoNetworkRecord[];
+  records: DemoNetworkRecord[];
 }

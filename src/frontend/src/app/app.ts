@@ -4,6 +4,7 @@ import { CatalogApi } from './catalog-api';
 import { CatalogMode, Category, CoveragePreview, Modality, Municipality } from './catalog.models';
 import { InstitutionCard } from './institution-card';
 import { Recomeco } from './recomeco';
+import { DemoNetworkRecord, DemoNetworkState } from './catalog-api';
 
 @Component({
   selector: 'app-root',
@@ -16,6 +17,9 @@ export class App implements OnInit {
   private optionsSubscription?: Subscription;
   private previewSubscription?: Subscription;
   readonly mode = signal<CatalogMode>('public');
+  readonly networkState = signal<DemoNetworkState | null>(null);
+  readonly networkMessage = signal('');
+  readonly networkError = signal('');
   readonly municipalities = signal<Municipality[]>([]);
   readonly categories = signal<Category[]>([]);
   readonly municipalityId = signal('');
@@ -137,6 +141,40 @@ export class App implements OnInit {
     this.selectedCategories.set([]);
     this.modality.set('');
     this.invalidateResult();
+  }
+
+  loadNetwork() {
+    this.api.network().subscribe({
+      next: state => {
+        this.networkState.set(state.isSynthetic ? state : null);
+        this.networkError.set(state.isSynthetic ? '' : 'Resposta incompatível com a demonstração.');
+      },
+      error: () => this.networkError.set('Não foi possível carregar a demonstração da Rede.'),
+    });
+  }
+
+  submitNetwork(templateId: string) {
+    this.networkError.set('');
+    this.api.submitNetwork(templateId).subscribe({
+      next: () => { this.networkMessage.set('Modelo enviado à moderação simulada.'); this.loadNetwork(); },
+      error: () => this.networkError.set('Não foi possível submeter este modelo nesta sessão.'),
+    });
+  }
+
+  decideNetwork(id: string, decision: 'Approved' | 'Rejected' | 'Suspended') {
+    this.api.decideNetwork(id, decision).subscribe({
+      next: () => { this.networkMessage.set('Estado atualizado somente nesta demonstração.'); this.loadNetwork(); },
+      error: () => this.networkError.set('Transição indisponível nesta sessão.'),
+    });
+  }
+
+  networkStatusLabel(status: DemoNetworkRecord['status']) {
+    return {
+      Pending: 'Pendente',
+      Approved: 'Aprovado',
+      Rejected: 'Rejeitado',
+      Suspended: 'Suspenso',
+    }[status];
   }
 
   search(event?: Event) {
