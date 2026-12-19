@@ -2,11 +2,14 @@
 
 ## Estado em 19/12/2026
 
-Aplicação publicada em https://amparo.143-95-2-226.sslip.io/ com certificado público e redirecionamento HTTP para HTTPS. O endereço temporário usa DNS de terceiros autorizado pelo responsável.
+Aplicação publicada em https://amparo.143-95-2-226.sslip.io/ com certificado público e redirecionamento HTTP para HTTPS. O endereço temporário usa DNS de terceiros autorizado pelo responsável. Em 19/12/2026, as imagens atualizadas com o mapa foram carregadas na VPS e a nova resposta da API foi validada externamente.
 
 ## Evidências
 
 - Responsável: builds .NET e Angular concluídos; 93 testes .NET e 19 testes de frontend aprovados.
+- Responsável: build .NET em 4,7 segundos e 97 testes aprovados; build Angular em 2,626 segundos e 19 testes aprovados. Aviso CommonJS de Leaflet no build Angular, sem falha.
+- Codex: verificação HTTPS da versão atual em 19/12/2026: `/health` retornou HTTP 200 e `Healthy`; `/api/institutions` retornou HTTP 200 com `nudem-rj`, `isSynthetic: false` e `publicLocation` com latitude `-22.907662638811`, longitude `-43.170380270002`, referência SIURB/CADLOG e licença CC BY 4.0.
+- Responsável: screenshot local anterior ao último ajuste confirmou tiles, marcador, fonte da localização e aviso de privacidade. Após remover atribuição repetida abaixo do mapa, build e os 19 testes Angular foram executados novamente com sucesso. A tela em produção após esse ajuste não foi inspecionada visualmente.
 - Responsável: imagens `amparo-api:local` e `amparo-web:local` construídas no Docker Desktop, ambas `linux/amd64`; Caddyfile validado com `Valid configuration`.
 - Responsável: containers API e web validados no Windows e na VPS; `/health` retornou HTTP 200 com `Healthy`; `/api/institutions` retornou HTTP 200 com o NUDEM e `isSynthetic: false`.
 - Responsável: conexão externa TCP 443 confirmada; Caddy registrou `certificate obtained successfully` pela Let's Encrypt em produção; curl HTTPS sem `-k` retornou HTTP/2 200.
@@ -71,5 +74,6 @@ As imagens foram transferidas por SSH como arquivo tar fora do repositório e im
 - Renovação automática do certificado configurada, sem ciclo de renovação observado.
 - A validação de navegação não equivale a uma auditoria completa de acessibilidade, privacidade ou responsividade.
 - `/health` confirma atividade da API, não disponibilidade de atendimento institucional.
+- A resposta HTTPS observada apresenta `Referrer-Policy` e `X-Content-Type-Options` duplicados porque Nginx e Caddy adicionam os mesmos cabeçalhos. Não impede a aplicação, mas merece uma limpeza coordenada da configuração em uma atualização futura.
 - O DNS temporário depende de terceiros. Não declarar anonimato absoluto: hospedagem e infraestrutura externa precisam de revisão própria de logs.
 - A publicação não representa submissão ao hackathon. Preservar a versão congelada após a primeira submissão, conforme o regulamento.
