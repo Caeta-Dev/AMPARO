@@ -311,6 +311,32 @@
                 {{ institutions().length === 1 ? 'registro' : 'registros' }}</span
               >
             </div>
+            @if (!preview.isSynthetic && mappedInstitutions().length) {
+              <section class="map-panel" aria-labelledby="map-title">
+                <p class="eyebrow">Mapa de serviços</p>
+                <h3 id="map-title">Endereços públicos no mapa</h3>
+                <p class="small muted">O marcador representa um ponto de endereço do geocodificador municipal; ele não confirma a entrada do edifício. Confira a localização e as condições diretamente com a instituição.</p>
+                <p class="map-privacy">Ao carregar, seu navegador solicita imagens de mapa ao OpenStreetMap. O provedor recebe seu endereço IP e a origem do site. A lista de instituições continua disponível abaixo.</p>
+                <ul class="map-sources">
+                  @for (institution of mappedInstitutions(); track institution.id) {
+                    @if (institution.publicLocation; as location) {
+                      <li>Localização de endereço de {{ institution.name }}: <a [href]="location.source.reference" target="_blank" rel="noopener noreferrer">{{ location.source.title }}</a>, consultada em {{ location.source.consultedOn }}. {{ location.source.license }}.</li>
+                    }
+                  }
+                </ul>
+                @defer (on interaction) {
+                  <app-institution-map [institutions]="mappedInstitutions()" />
+                } @placeholder {
+                  <button class="map-load-button" type="button">Carregar mapa</button>
+                } @loading (minimum 300ms) {
+                  <p class="map-loading" role="status">Carregando mapa…</p>
+                } @error {
+                  <p class="map-error" role="status">Não foi possível carregar o mapa. Use a lista de instituições abaixo.</p>
+                }
+              </section>
+            } @else if (!preview.isSynthetic && institutions().length) {
+              <p class="map-unavailable">Este recorte ainda não tem endereços validados para exibição no mapa. Consulte a lista de instituições.</p>
+            }
             @for (institution of institutions(); track institution.id) {
               <app-institution-card [institution]="institution" [labels]="categoryLabels()" />
             }

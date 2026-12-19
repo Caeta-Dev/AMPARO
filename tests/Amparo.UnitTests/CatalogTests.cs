@@ -81,6 +81,21 @@ public sealed class CatalogTests
     }
 
     [Fact]
+    public void PublicMapLocationRequiresPublicAddressAndValidCoordinates()
+    {
+        var location = new PublicLocation(-22.9, -43.17,
+            new("Geocodificador municipal", "https://example.org/geocoder", Today, "CC BY 4.0"));
+        var institution = Eligible() with { PublicAddress = "Endereço público", PublicLocation = location };
+
+        Assert.True(institution.IsEligible(false, Today, 30));
+        Assert.False((institution with { PublicAddress = null }).IsEligible(false, Today, 30));
+        Assert.False((institution with { PublicLocation = location with { Latitude = 91 } })
+            .IsEligible(false, Today, 30));
+        Assert.False((Eligible(true) with { PublicAddress = "Endereço público", PublicLocation = location })
+            .IsEligible(true, Today, 30));
+    }
+
+    [Fact]
     public void ReviewIntervalCanBeConfigured() =>
         Assert.False((Eligible() with { ConfirmedOn = Today.AddDays(-8) }).IsEligible(false, Today, 7));
 

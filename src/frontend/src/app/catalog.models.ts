@@ -26,6 +26,11 @@ export interface Institution {
   offerings: { categoryId: string; municipalityIds: string[]; modality: Modality }[];
   availabilityNotice: string;
   publicAddress: string | null;
+  publicLocation: {
+    latitude: number;
+    longitude: number;
+    source: { title: string; reference: string; consultedOn: string; license: string };
+  } | null;
 }
 export interface CoverageRequest {
   municipalityId: string;

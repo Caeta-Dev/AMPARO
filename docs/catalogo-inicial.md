@@ -1,6 +1,6 @@
 # Catálogo inicial
 
-Este incremento implementa a consulta de catálogo por município e categoria. O [motor de cobertura](motor-cobertura.md) foi implementado em incremento posterior, com build, testes e cenário HTTP demonstrativo confirmados pelo responsável. A [primeira interface com SOS e lista](frontend.md) foi implementada em outro incremento e teve build e 17 testes confirmados pelo responsável. O mapa permanece pendente.
+Este documento registra a consulta de catálogo por município e categoria e a origem do endereço e ponto municipal usados pelo mapa. O mapa sob demanda foi implementado e validado pelo responsável em build, testes e inspeção visual no navegador em 19/12/2026.
 
 ## Dados e origem
 
@@ -18,9 +18,17 @@ O NUDEM é um núcleo da Defensoria Pública do Estado do Rio de Janeiro voltado
 
 O nome, a finalidade e o endereço público institucional foram cruzados com a página do NUDEM e uma [publicação recente da própria Defensoria](https://www.defensoria.rj.def.br/noticia/detalhes/32637-DPRJ-reune-rede-de-apoio-e-apresenta-atuacao-do-NUDEM-no-combate-a-violencia-contra-a-mulher). O endereço institucional foi incluído como `publicAddress` para consulta textual e busca opcional no OpenStreetMap. A categoria `protecao` não foi atribuída: atuação jurídica relativa a medidas protetivas não equivale a promessa de proteção imediata. Também não foram atribuídas categorias psicossocial, assistência social ou qualificação.
 
-A [página de termos de uso da Defensoria](https://www.defensoria.rj.def.br/institucional/termos-de-uso) não declara licença específica para reutilização do conteúdo editorial. O campo `license` registra essa ausência explicitamente. Apenas fatos institucionais curtos foram resumidos com atribuição e referência oficial; não foram reproduzidos textos, imagens ou bases de dados. Não há telefone, e-mail pessoal, horário, coordenada, vaga ou disponibilidade no seed nem na resposta. `Confirmed` e `confirmedOn` representam revisão editorial da fonte nesta data, não contato direto com o serviço nem confirmação operacional. A interface orienta a confirmar condições com a instituição.
+A [página de termos de uso da Defensoria](https://www.defensoria.rj.def.br/institucional/termos-de-uso) não declara licença específica para reutilização do conteúdo editorial. O campo `license` registra essa ausência explicitamente. Apenas fatos institucionais curtos foram resumidos com atribuição e referência oficial; não foram reproduzidos textos, imagens ou bases de dados. Não há telefone, e-mail pessoal, horário, vaga ou disponibilidade no seed nem na resposta. A coordenada pública de endereço e sua fonte municipal estão registradas abaixo. `Confirmed` e `confirmedOn` representam revisão editorial da fonte nesta data, não contato direto com o serviço nem confirmação operacional. A interface orienta a confirmar condições com a instituição.
 
-O link “Pesquisar endereço no OpenStreetMap” só é aberto por ação da pessoa e envia ao site externo o endereço institucional publicado. Ele não fixa um marcador nem afirma que a busca encontrou a entrada correta. A lista e a fonte oficial permanecem acessíveis sem abrir o mapa. O mapa integrado continua pendente de coordenadas institucionais verificadas e escolha de um provedor de tiles compatível com privacidade, atribuição e política de uso.
+O link “Pesquisar endereço no OpenStreetMap” abre uma busca pelo endereço institucional. O mapa integrado usa o ponto de endereço municipal abaixo, com fonte e limite de precisão explícitos.
+
+### Localização pública do NUDEM
+
+O endereço público do NUDEM foi geocodificado pelo serviço oficial SIURB/CADLOG da Prefeitura do Rio, mantido pelo Instituto Pereira Passos. A consulta do endereço `Avenida Marechal Câmara, 271, Centro` retornou o tipo `StreetAddress`, número 271 e coordenadas WGS84 latitude `-22.907662638811`, longitude `-43.170380270002`. O resultado é um ponto de endereço interpolado pela base municipal; não foi confirmado como entrada ou porta do edifício. A licença declarada pelo serviço é CC BY 4.0. Fontes: [metadados do geocodificador SIURB/CADLOG](https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Geocode/Geocode_Logradouros/GeocodeServer/info/iteminfo) e [serviço WGS84](https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Geocode/Geocode_Logradouros_WGS84/GeocodeServer). A coordenada estática e sua fonte acompanham o registro público; não há geocodificação em tempo de execução.
+
+O mapa é carregado somente após ação da pessoa e usa tiles do OpenStreetMap. A interface informa que o provedor de tiles recebe o IP e a origem do site; o componente envia apenas a origem como Referer por política específica do tile layer. A atribuição visível é “© OpenStreetMap contributors”, com link para os direitos autorais. O uso depende da [política pública de tiles OSM](https://operations.osmfoundation.org/policies/tiles/), não possui SLA, segue cache headers e não adiciona parâmetros para contornar cache. Leaflet 1.9.4 está fixado no projeto sob licença BSD-2-Clause. A lista textual permanece disponível sem carregar o mapa; não há GPS, geocodificação do visitante, direções ou alegação de rota segura. Consulte também as [diretrizes de atribuição OSM](https://www.openstreetmap.org/copyright).
+
+Em 19/12/2026, o responsável apresentou `dotnet build Amparo.sln` concluído em 4,7 segundos e `dotnet test Amparo.sln --no-build` com 97 testes aprovados, zero falhas e zero ignorados. No frontend, apresentou build Angular concluído em 2,626 segundos e 19 testes aprovados em 2,92 segundos. O build registra o aviso CommonJS do Leaflet, sem falhar. Uma captura do navegador confirmou tiles, marcador, aviso de privacidade e fonte da coordenada. Depois da captura, a atribuição repetida fora do mapa foi removida; o responsável repetiu build e testes do frontend com sucesso. A captura confirma o mapa carregado antes dessa pequena revisão visual, mas não mostra a página após a remoção da repetição.
 
 Após a inclusão do endereço, o responsável apresentou `dotnet build Amparo.sln` concluído em 17,5 segundos e `dotnet test Amparo.sln --no-build` com 93 testes aprovados, zero falhas e zero ignorados, em 10,6 segundos. Os testes verificam que o endereço público consta nas respostas do NUDEM e que o catálogo sintético não o recebe. A busca externa no navegador ainda não foi conferida manualmente.
 
@@ -51,7 +59,7 @@ Datas e estados de confirmação nos registros sintéticos são valores fixos do
 | /api/demo/institutions | Instituições fictícias elegíveis |
 | /api/demo/institutions/{id} | Detalhe fictício identificado ou 404 |
 
-Listas usam o envelope `isSynthetic`, `demonstrationLabel` e `items`. Detalhes contêm DTO restrito com identificação, município-sede, estado, confirmação, origem, ofertas e aviso de disponibilidade.
+Listas usam o envelope `isSynthetic`, `demonstrationLabel` e `items`. Detalhes contêm DTO restrito com identificação, município-sede, estado, confirmação, origem, ofertas e aviso de disponibilidade. `publicLocation` só é preenchido para registro público com coordenada e fonte municipal validadas; é nulo nos registros sintéticos.
 
 Listas de instituições aceitam somente `municipalityId` e `categoryId`, ambos opcionais. Valores devem existir na seleção fechada. A combinação de filtros deve corresponder à mesma oferta de serviço. Município-sede e abrangência de uma oferta são conceitos separados.
 
@@ -71,7 +79,7 @@ O endpoint de demonstração é somente leitura. Ele não constitui o sandbox ad
 
 ## Aceite e evidências de validação
 
-O incremento cobre RN-03 a RN-07 na parte da API e oferece uma base textual para RN-14. Acessibilidade da interface e mapa ainda não podem ser avaliados.
+O catálogo cobre RN-03 a RN-07 na parte da API e oferece uma base textual para RN-14. Acessibilidade do mapa e a renderização em navegador ainda aguardam validação manual.
 
 Os testes preparados cobrem elegibilidade, prazo de revisão, isolamento dos catálogos, filtros pela abrangência da oferta, desempate estável por id, ausência de resultados, dados fictícios marcados, fontes, respostas 400/404 e health check. Os testes HTTP iniciam Kestrel em porta dinâmica de loopback e encerram a aplicação ao terminar. Não há dependência nova de pacote.
 

@@ -15,7 +15,9 @@ public sealed class CatalogQueryException : Exception
 public sealed record InstitutionDto(
     string Id, string Name, string MunicipalityId, bool IsSynthetic, string? DemonstrationLabel,
     string Status, string Confirmation, SourceReferenceDto Source,
-    IReadOnlyList<OfferingDto> Offerings, string AvailabilityNotice, string? PublicAddress);
+    IReadOnlyList<OfferingDto> Offerings, string AvailabilityNotice, string? PublicAddress,
+    PublicLocationDto? PublicLocation);
+public sealed record PublicLocationDto(double Latitude, double Longitude, SourceReferenceDto Source);
 public sealed record SourceReferenceDto(string Title, string Reference, DateOnly ConsultedOn, string License);
 public sealed record MunicipalityDto(string Id, string Name, string State);
 public sealed record ServiceCategoryDto(string Id, string Label);
@@ -75,5 +77,9 @@ public sealed class CatalogService(ICatalogRepository repository, TimeProvider t
         new(institution.Source!.Title, institution.Source.Reference, institution.Source.ConsultedOn, institution.Source.License),
         institution.Offerings.Select(x => new OfferingDto(x.CategoryId, x.MunicipalityIds.ToArray(), x.Modality.ToString())).ToArray(),
         institution.IsSynthetic ? "Demonstração fictícia, sem atendimento ou contato real." : AvailabilityNotice,
-        institution.IsSynthetic ? null : institution.PublicAddress);
+        institution.IsSynthetic ? null : institution.PublicAddress,
+        institution.IsSynthetic || institution.PublicLocation is null ? null : new(
+            institution.PublicLocation.Latitude, institution.PublicLocation.Longitude,
+            new(institution.PublicLocation.Source.Title, institution.PublicLocation.Source.Reference,
+                institution.PublicLocation.Source.ConsultedOn, institution.PublicLocation.Source.License)));
 }

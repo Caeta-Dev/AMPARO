@@ -29,6 +29,7 @@ function institution(synthetic = true): Institution {
     offerings: [{ categoryId: 'juridico', municipalityIds: ['3304557'], modality: 'Hybrid' }],
     availabilityNotice: 'Demonstração fictícia, sem atendimento ou contato real.',
     publicAddress: null,
+    publicLocation: null,
   };
 }
 function preview(synthetic = true): CoveragePreview {
@@ -207,6 +208,7 @@ describe('Jornada de apoio', () => {
     expect(element.querySelectorAll('.institution-card')).toHaveLength(2);
     expect(element.textContent).toContain('Dado fictício — demonstração');
     expect(element.querySelector('.alternative[open]')).not.toBeNull();
+    expect(element.querySelector('.map-panel')).toBeNull();
   });
 
   it('distingue ausência no catálogo público de falha de consulta', () => {
@@ -245,6 +247,16 @@ describe('Jornada de apoio', () => {
       },
       availabilityNotice: 'Confirme condições com a instituição.',
       publicAddress: 'Avenida Marechal Câmara, 271, Centro, Rio de Janeiro, RJ',
+      publicLocation: {
+        latitude: -22.907662638811,
+        longitude: -43.170380270002,
+        source: {
+          title: 'Geocodificador oficial SIURB/CADLOG',
+          reference: 'https://pgeo3.rio.rj.gov.br/arcgis/rest/services/Geocode/Geocode_Logradouros_WGS84/GeocodeServer',
+          consultedOn: '2026-12-19',
+          license: 'CC BY 4.0 — Prefeitura do Rio',
+        },
+      },
       offerings: [{ categoryId: 'juridico', municipalityIds: ['3304557'], modality: 'InPerson' }],
     };
     const publicPreview = preview(false);
@@ -262,6 +274,10 @@ describe('Jornada de apoio', () => {
     expect(mapLink?.href).toContain('openstreetmap.org/search?query=');
     expect(mapLink?.href).toContain('Avenida%20Marechal%20C%C3%A2mara');
     expect(mapLink?.rel).toContain('noreferrer');
+    expect(app.mappedInstitutions()).toEqual([publicInstitution]);
+    expect(element.querySelector('.map-load-button')?.textContent).toContain('Carregar mapa');
+    expect(element.querySelector('.map-panel')?.textContent).toContain('OpenStreetMap');
+    expect(element.querySelector('.map-sources')?.textContent).toContain('2026-12-19');
   });
 
   it('limpa resultados quando muda a seleção', () => {
