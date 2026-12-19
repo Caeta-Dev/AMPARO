@@ -1,0 +1,22 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+
+COPY Amparo.Domain/Amparo.Domain.csproj Amparo.Domain/
+COPY Amparo.Application/Amparo.Application.csproj Amparo.Application/
+COPY Amparo.Infrastructure/Amparo.Infrastructure.csproj Amparo.Infrastructure/
+COPY Amparo.Api/Amparo.Api.csproj Amparo.Api/
+RUN dotnet restore Amparo.Api/Amparo.Api.csproj
+
+COPY Amparo.Domain/ Amparo.Domain/
+COPY Amparo.Application/ Amparo.Application/
+COPY Amparo.Infrastructure/ Amparo.Infrastructure/
+COPY Amparo.Api/ Amparo.Api/
+RUN dotnet publish Amparo.Api/Amparo.Api.csproj --no-restore -c Release -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:10.0
+WORKDIR /app
+COPY --from=build /app/publish .
+ENV ASPNETCORE_URLS=http://+:8080
+USER $APP_UID
+EXPOSE 8080
+ENTRYPOINT ["dotnet", "Amparo.Api.dll"]

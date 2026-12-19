@@ -17,7 +17,21 @@ A solução `Amparo.sln` inclui os quatro projetos do backend e os dois projetos
 
 A API oferece `GET /health` usando os health checks do ASP.NET Core. A resposta esperada é HTTP 200 com corpo `Healthy`, sem detalhes internos. O endpoint verifica somente a execução da aplicação, sem verificar catálogo, banco ou serviços externos.
 
-Os exemplos de previsão do tempo, classes vazias e testes vazios dos templates ainda existem. Não representam funcionalidades do AMPARO nem cobertura das regras de negócio.
+O catálogo inicial implementa município, categorias, ofertas, metadados de origem e filtros. As rotas `/api/demo` usam três instituições fictícias identificadas. O catálogo público inclui um primeiro registro institucional, o NUDEM da Defensoria Pública do RJ, para apoio jurídico presencial no município-piloto. A fonte foi consultada no portal oficial, mas isso não confirma funcionamento ou disponibilidade em tempo real. Consulte [a curadoria e suas limitações](docs/catalogo-inicial.md).
+
+O motor de cobertura está implementado em `POST /api/coverage/preview` e `POST /api/demo/coverage/preview`, com combinações de até três instituições, categorias cobertas, lacunas e modalidade opcional. O responsável confirmou build e testes sem falhas neste incremento. Consulte [contrato, decisões e exemplos do motor](docs/motor-cobertura.md).
+
+O responsável confirmou manualmente a primeira alternativa demonstrativa A+B para jurídico, psicossocial e qualificação, com `coveredCount=3`, nenhuma lacuna, marcação fictícia e metadados de origem. Também informou que `dotnet build Amparo.sln` e `dotnet test Amparo.sln --no-build` passaram sem falhas. A quantidade total de testes e os tempos dessa execução não foram informados. Os 42 testes registrados abaixo correspondem ao incremento anterior do catálogo.
+
+A primeira interface Angular está implementada em `src/frontend`, com canais oficiais, seleção fechada, demonstração explícita, alternativas e lista de instituições. O responsável confirmou instalação, build de produção concluído em 3,064 segundos e 17 testes aprovados. O Codex realizou revisão parcial no navegador, conferindo demonstração, lacunas, troca de modo, resultado público vazio e apresentação em largura estreita. Consulte [execução, evidências e critérios de validação do frontend](docs/frontend.md).
+
+O mural Amparo Recomeço foi adicionado à interface com três oportunidades estritamente fictícias, filtro fechado por modalidade e nenhuma candidatura. O responsável apresentou build de produção concluído em 2,701 segundos. A primeira execução dos 19 testes teve 18 aprovações e uma falha em uma asserção que abrangia a página inteira; após restringi-la ao resultado público, o responsável informou que a nova execução passou sem falhas. A saída completa dessa segunda execução não foi compartilhada.
+
+O Amparo Rede recebeu uma primeira fatia demonstrativa: três modelos sintéticos fechados, submissão e moderação simuladas por estados predefinidos, com estado transitório no servidor associado à sessão. Não há texto livre, contato, cadastro real ou persistência. Build e testes deste incremento aguardam execução manual pelo responsável. Consulte [limites e rotas da Rede demonstrativa](docs/rede-demo.md).
+
+O formulário recebeu correção da orientação de município e ajustes de acessibilidade, com instruções associadas aos controles, status de seleção alterada, acesso por teclado ao resultado e preservação do foco durante a consulta. Os testes de regressão estão incluídos nos 17 testes aprovados na execução apresentada pelo responsável. A avaliação completa de acessibilidade permanece pendente.
+
+Os templates de previsão do tempo, classes vazias e testes vazios foram substituídos pela implementação e pelos testes do catálogo. Consulte [o escopo, os contratos e as limitações do catálogo inicial](docs/catalogo-inicial.md).
 
 DeployLab, Dockerfile e Compose permanecem preservados. A configuração de publicação atual continua direcionada ao laboratório, sem deploy do novo backend.
 
@@ -51,7 +65,8 @@ Encerrar a API com Ctrl+C no terminal que executou `dotnet run`. A execução HT
 - A imagem apresentada pelo responsável confirma a API iniciada em `http://localhost:5164` no ambiente Development.
 - O responsável confirmou `GET http://localhost:5164/health` com HTTP 200 e corpo `Healthy`, usando `Invoke-WebRequest` com `-UseBasicParsing`.
 - O perfil HTTP emitiu um aviso de porta HTTPS não determinada para redirecionamento. A validação local utiliza HTTP; HTTPS permanece pendente.
-- Os dois testes existentes são exemplos vazios. Mesmo que passem, não validam o endpoint ou regras de negócio.
+- Os dois testes executados na fundação eram exemplos vazios. Foram substituídos neste incremento por testes de catálogo e HTTP. O responsável apresentou build concluído em 12,1 segundos e execução de 42 testes, todos aprovados, sem falhas ou ignorados, em 5,5 segundos.
+- O responsável apresentou a validação HTTP manual de `/api/institutions`, com lista pública vazia e `isSynthetic=false`, e de `/api/demo/institutions?categoryId=juridico`, com as instituições fictícias A e C, marcação demonstrativa e metadados de origem. Essa evidência não confirma a execução dos testes automatizados.
 
 ## Documentação e próximos passos
 
@@ -59,6 +74,6 @@ Encerrar a API com Ctrl+C no terminal que executou `dotnet run`. A execução HT
 - [Proposta de negócio](docs/amparo-proposta-negocio.html)
 - [Instruções do projeto](AGENTS.md)
 
-O próximo incremento previsto é a jornada SOS, catálogo e motor de cobertura, com entradas fechadas, separação de dados sintéticos, fontes verificadas e lista acessível.
+O responsável validou a inclusão do NUDEM com `dotnet build Amparo.sln` concluído em 14,7 segundos, `dotnet test Amparo.sln --no-build` com 93 testes aprovados, zero falhas e zero ignorados, e build do frontend concluído em 3,605 segundos com 18 testes aprovados. Também apresentou `GET /api/institutions` com HTTP 200 e `nudem-rj` como único registro público, acompanhado de fonte, apoio jurídico presencial e aviso para confirmar condições. Um incremento posterior adicionou o endereço institucional público e um link opcional para pesquisá-lo no OpenStreetMap. Para esse incremento, o responsável apresentou novo build .NET em 17,5 segundos, 93 testes .NET aprovados, build Angular em 3,264 segundos e 18 testes de interface aprovados. A busca externa ainda não foi conferida visualmente. Permanecem pendentes mapa integrado, ampliação e confirmação operacional do catálogo, Rede, Recomeço, revisão completa de acessibilidade e publicação.
 
-A entrega ainda precisa de frontend, testes funcionais, validação das fontes, documentação oficial de submissão, declaração consolidada de dependências e uso de IA, pitch e validação da hospedagem HostGator. Esta fundação contou com auxílio do Codex.
+A entrega ainda precisa da validação deste incremento, dos demais módulos P0, das fontes antes da publicação, da documentação oficial de submissão, da declaração consolidada de dependências e uso de IA, do pitch e da validação da hospedagem HostGator. A implementação contou com auxílio do Codex.

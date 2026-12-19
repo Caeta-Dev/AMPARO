@@ -1,0 +1,417 @@
+<a class="skip-link" href="#busca">Ir para a busca de apoio</a>
+<header class="site-header shell">
+  <a class="brand" href="#inicio" aria-label="AMPARO, início"
+    ><span class="brand-symbol" aria-hidden="true">a</span>AMPARO</a
+  >
+  <nav aria-label="Navegação principal">
+    <a href="#busca">Encontrar apoio</a><a href="#recomeco">Recomeço</a><a href="#rede">Rede (demo)</a><a href="#sobre">Sobre o projeto</a>
+  </nav>
+  <span class="prototype">Protótipo independente</span>
+</header>
+
+<aside class="official-channels" aria-label="Canais oficiais">
+  <div class="shell channel-layout">
+    <p>Precisa de ajuda agora?<span>Os canais oficiais podem orientar você.</span></p>
+    <a class="channel" href="tel:190"
+      ><strong>190</strong><span>Perigo imediato</span><span aria-hidden="true">↗</span></a
+    >
+    <a class="channel" href="tel:180"
+      ><strong>180</strong><span>Orientação e denúncias</span><span aria-hidden="true">↗</span></a
+    >
+    <a class="official-source" href="https://www.gov.br/mulheres/pt-br/ligue180" rel="noreferrer"
+      >Conheça os canais oficiais ↗</a
+    >
+  </div>
+</aside>
+
+<main id="inicio" class="shell">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">Proteção · acolhimento · autonomia</p>
+      <h1 id="hero-title">Encontre apoio.<br /><em>Escolha como seguir.</em></h1>
+      <p class="hero-description">
+        Conheça possibilidades de apoio e veja como serviços podem se complementar. Você escolhe o
+        que faz sentido para o seu momento.
+      </p>
+    </div>
+    <div class="hero-note">
+      <span aria-hidden="true">↳</span>
+      <p>Nenhuma mulher precisa enfrentar a violência sozinha.</p>
+      <small>Rio de Janeiro · cidade-piloto</small>
+    </div>
+  </section>
+
+  <div class="journey" id="busca" tabindex="-1">
+    <section class="search-panel" aria-labelledby="selection-title">
+      <p class="eyebrow"><span class="step-number">01</span> Seu ponto de partida</p>
+      <h2 id="selection-title">Que apoio você busca?</h2>
+      <p class="muted">
+        Escolha apenas entre as opções abaixo. Você não precisa contar sua história.
+      </p>
+
+      <fieldset class="mode-picker">
+        <legend>Como deseja explorar?</legend>
+        <label [class.selected]="mode() === 'public'"
+          ><input
+            type="radio"
+            name="catalog-mode"
+            value="public"
+            [checked]="mode() === 'public'"
+            (change)="changeMode('public')"
+          /><span>Catálogo público<small>Serviços com fontes validadas</small></span></label
+        >
+        <label [class.selected]="mode() === 'demo'"
+          ><input
+            type="radio"
+            name="catalog-mode"
+            value="demo"
+            [checked]="mode() === 'demo'"
+            (change)="changeMode('demo')"
+          /><span>Demonstração<small>Somente exemplos fictícios</small></span></label
+        >
+      </fieldset>
+      @if (mode() === 'demo') {
+        <p class="mode-notice">
+          <strong>Dado fictício — demonstração.</strong> Explore o funcionamento com exemplos. Não
+          há atendimento ou contato real.
+        </p>
+      } @else {
+        <p class="mode-notice">
+          O catálogo público é um recorte inicial com fontes oficiais revisadas. Registros podem
+          sair da lista quando vencer o prazo de revisão. Para conhecer mais combinações, selecione
+          a demonstração.
+        </p>
+      }
+
+      @if (optionsLoading()) {
+        <p role="status" class="loading">Carregando opções de apoio…</p>
+      }
+      @if (optionsError()) {
+        <div role="alert" class="error-message">
+          <p>Não foi possível carregar as opções. Essa falha não indica ausência de serviços.</p>
+          <button type="button" class="text-button" (click)="loadOptions()">
+            Tentar carregar novamente
+          </button>
+        </div>
+      }
+
+      <form (submit)="search($event)">
+        <fieldset class="selection-fields" [disabled]="optionsLoading() || optionsError()">
+          <legend class="sr-only">Seleção de município, tipos de apoio e modalidade</legend>
+          <label class="field-label" for="municipality"
+            >Município <span class="muted" aria-hidden="true">Obrigatório</span></label
+          >
+          <select
+            id="municipality"
+            required
+            aria-describedby="selection-help"
+            #municipality
+            [value]="municipalityId()"
+            (change)="changeMunicipality(municipality.value)"
+          >
+            <option value="">Selecione o município</option>
+            @for (item of municipalities(); track item.id) {
+              <option [value]="item.id">{{ item.name }} · {{ item.state }}</option>
+            }
+          </select>
+
+          <fieldset class="category-group" aria-describedby="selection-help">
+            <legend>Tipos de apoio <span class="muted">Escolha um ou mais</span></legend>
+            <div class="category-grid">
+              @for (category of categories(); track category.id) {
+                <label
+                  class="category-option"
+                  [class.selected]="selectedCategories().includes(category.id)"
+                >
+                  <input
+                    type="checkbox"
+                    [value]="category.id"
+                    [checked]="selectedCategories().includes(category.id)"
+                    (change)="toggleCategory(category.id)"
+                  />
+                  <span
+                    >{{ category.label
+                    }}<small>{{
+                      categoryDescriptions[category.id] || 'Conheça os serviços do catálogo'
+                    }}</small></span
+                  >
+                </label>
+              }
+            </div>
+          </fieldset>
+
+          <label class="field-label" for="modality"
+            >Modalidade <span class="muted">Opcional</span></label
+          >
+          <select
+            id="modality"
+            aria-describedby="modality-help"
+            #modalitySelect
+            [value]="modality()"
+            (change)="changeModality(modalitySelect.value)"
+          >
+            <option value="">Todas as modalidades</option>
+            <option value="InPerson">Presencial</option>
+            <option value="Remote">Remota</option>
+            <option value="Hybrid">Híbrida</option>
+          </select>
+          <p id="modality-help" class="small muted">
+            Ofertas híbridas também aparecem nas opções presencial e remota.
+          </p>
+        </fieldset>
+        <p id="selection-help" class="selection-help">{{ selectionHelp() }}</p>
+        <button
+          class="primary-button"
+          type="submit"
+          aria-describedby="selection-help"
+          [disabled]="!canSearch() && !searching()"
+          [attr.aria-disabled]="searching() ? 'true' : null"
+        >
+          {{ searching() ? 'Consultando…' : 'Encontrar opções de apoio' }}
+          <span aria-hidden="true">→</span>
+        </button>
+        @if (result()) {
+          <a class="result-shortcut" href="#resultados">Ir para o resultado da consulta ↓</a>
+        }
+        <button class="text-button clear-button" type="button" (click)="clearSelection()">
+          Limpar seleção e resultados
+        </button>
+      </form>
+      <p class="privacy-note">
+        Sua seleção fica apenas nesta tela e é enviada para a consulta. O AMPARO não cria um
+        histórico de buscas.
+      </p>
+    </section>
+
+    <div class="sr-only" role="status" aria-live="polite" aria-atomic="true">
+      {{ statusMessage() }}
+    </div>
+    <section
+      class="results-panel"
+      id="resultados"
+      tabindex="-1"
+      aria-labelledby="results-title"
+      [attr.aria-busy]="searching()"
+    >
+      <p class="eyebrow"><span class="step-number">02</span> Possibilidades de apoio</p>
+      <h2 id="results-title">Veja o que se complementa</h2>
+      <p class="muted">
+        Cobertura indica os tipos de apoio descritos no catálogo. Confirme disponibilidade e
+        condições com a instituição.
+      </p>
+      @if (searchError()) {
+        <div role="alert" class="error-message">{{ searchError() }}</div>
+      }
+      @if (searching()) {
+        <div class="empty-state">
+          <span class="empty-symbol" aria-hidden="true">…</span>
+          <h3>Consultando possibilidades</h3>
+          <p>Você pode alterar sua seleção para fazer uma nova consulta.</p>
+        </div>
+      } @else {
+        @if (result(); as preview) {
+          @if (preview.isSynthetic) {
+            <p class="demo-tag">Dado fictício — demonstração</p>
+          }
+          <div class="coverage-summary">
+            <div>
+              <span class="coverage-count"
+                >{{ preview.coveredCategoryIds.length
+                }}<small> / {{ preview.requestedCount }}</small></span
+              >
+              <p>categorias cobertas na primeira alternativa</p>
+            </div>
+            <div class="coverage-detail">
+              <strong>Cobertura no catálogo</strong>
+              <p>
+                {{
+                  preview.isSynthetic
+                    ? 'Este resultado usa apenas exemplos fictícios.'
+                    : 'Compatibilidade temática, sem garantia de atendimento.'
+                }}
+              </p>
+            </div>
+          </div>
+          @if (preview.missingCategoryIds.length) {
+            <div class="gap-notice">
+              <h3>O que ainda falta nesta alternativa</h3>
+              <ul class="tags">
+                @for (id of preview.missingCategoryIds; track id) {
+                  <li>{{ label(id) }}</li>
+                }
+              </ul>
+              <p>Uma lacuna no catálogo não significa que esse serviço não existe no município.</p>
+            </div>
+          }
+          @if (!preview.alternatives.length) {
+            <div class="empty-state">
+              <span class="empty-symbol" aria-hidden="true">↳</span>
+              <h3>Nenhuma combinação neste catálogo</h3>
+              <p>
+                Não há registros compatíveis com sua seleção neste recorte. Você pode escolher
+                outras categorias ou consultar os canais oficiais.
+              </p>
+            </div>
+          } @else {
+            <div class="section-heading">
+              <h3>Alternativas de cobertura</h3>
+              <span
+                >{{ preview.alternatives.length }}
+                {{ preview.alternatives.length === 1 ? 'opção' : 'opções' }}</span
+              >
+            </div>
+            <p class="small muted">
+              Ordenadas por cobertura, menor número de instituições e identificador. Você escolhe
+              como prosseguir.
+            </p>
+            @for (alternative of preview.alternatives; track $index; let index = $index) {
+              <details class="alternative" [open]="index === 0">
+                <summary>
+                  <span
+                    >Alternativa {{ index + 1
+                    }}<small
+                      >{{ alternative.institutions.length }}
+                      {{
+                        alternative.institutions.length === 1 ? 'instituição' : 'instituições'
+                      }}</small
+                    ></span
+                  ><strong
+                    >{{ alternative.coveredCount }} de
+                    {{ preview.requestedCount }} categorias</strong
+                  >
+                </summary>
+                <div class="alternative-body">
+                  @if (alternative.isSynthetic) {
+                    <p class="demo-tag">Dado fictício — demonstração</p>
+                  }
+                  <p class="small"><strong>Tipos de apoio cobertos</strong></p>
+                  <ul class="tags">
+                    @for (id of alternative.coveredCategoryIds; track id) {
+                      <li>{{ label(id) }}</li>
+                    }
+                  </ul>
+                  @if (alternative.missingCategoryIds.length) {
+                    <p class="small">Lacunas nesta alternativa</p>
+                    <ul class="tags">
+                      @for (id of alternative.missingCategoryIds; track id) {
+                        <li>{{ label(id) }}</li>
+                      }
+                    </ul>
+                  }
+                  @for (institution of alternative.institutions; track institution.id) {
+                    <app-institution-card [institution]="institution" [labels]="categoryLabels()" />
+                  }
+                </div>
+              </details>
+            }
+            <div class="section-heading">
+              <h3>Lista de instituições compatíveis</h3>
+              <span
+                >{{ institutions().length }}
+                {{ institutions().length === 1 ? 'registro' : 'registros' }}</span
+              >
+            </div>
+            @for (institution of institutions(); track institution.id) {
+              <app-institution-card [institution]="institution" [labels]="categoryLabels()" />
+            }
+          }
+          <p class="result-notice">{{ preview.notice }}</p>
+        } @else if (!searchError()) {
+          <div class="empty-state initial-state">
+            <span class="empty-symbol" aria-hidden="true">↳</span>
+            <h3>
+              {{
+                selectionChanged()
+                  ? 'Sua seleção mudou'
+                  : 'Seu próximo passo começa com uma escolha'
+              }}
+            </h3>
+            <p>
+              {{
+                selectionChanged()
+                  ? 'Consulte novamente para ver as opções correspondentes à nova seleção.'
+                  : 'Selecione o município e os tipos de apoio para conhecer as opções deste catálogo.'
+              }}
+            </p>
+            <span class="small muted">Sem cadastro · Sem relatos pessoais</span>
+          </div>
+        }
+      }
+    </section>
+  </div>
+
+  <app-recomeco />
+
+  <section class="about-panel network-panel" id="rede" aria-labelledby="network-title">
+    <header class="network-heading">
+      <div>
+        <p class="eyebrow">AMPARO REDE · SANDBOX</p>
+        <h2 id="network-title">Demonstração de apoio em rede</h2>
+        <p class="network-intro"><strong>Dado fictício — demonstração.</strong> Modelos fechados, sem cadastro de pessoas, contato ou atendimento real. O estado é temporário nesta sessão.</p>
+      </div>
+      @if (!networkState()) {
+        <button class="primary-button network-open" type="button" (click)="loadNetwork()">Abrir demonstração</button>
+      } @else {
+        <span class="network-session-label">Sessão de demonstração ativa</span>
+      }
+    </header>
+    @if (networkError()) { <p class="network-feedback network-error" role="alert">{{ networkError() }}</p> }
+    @if (networkMessage()) { <p class="network-feedback network-success" role="status">{{ networkMessage() }}</p> }
+    @if (networkState(); as network) {
+      <fieldset class="category-group network-templates">
+        <legend>Submeter modelo fictício à moderação simulada</legend>
+        <div class="network-template-grid">
+          @for (template of network.templates; track template.id) {
+            <button class="network-template" type="button" (click)="submitNetwork(template.templateId)">
+              <strong>{{ template.label }}</strong>
+              <span>{{ template.supportType }}</span>
+              <span class="network-template-action">Enviar para moderação <span aria-hidden="true">→</span></span>
+            </button>
+          }
+        </div>
+      </fieldset>
+      <div class="network-records-heading">
+        <h3>Registros desta sessão</h3>
+        <span>{{ network.records.length }} {{ network.records.length === 1 ? 'registro' : 'registros' }}</span>
+      </div>
+      @if (!network.records.length) {
+        <p class="network-empty">Nenhum modelo submetido nesta sessão. Escolha um modelo acima para começar.</p>
+      }
+      @for (record of network.records; track record.id) {
+        <article class="network-record" [attr.data-status]="record.status">
+          <div class="network-record-heading">
+            <strong>{{ record.label }}</strong>
+            <span class="network-status">{{ networkStatusLabel(record.status) }}</span>
+          </div>
+          <p>{{ record.supportType }} <span aria-hidden="true">·</span> Dado fictício</p>
+          @if (record.status === 'Pending') {
+            <div class="network-actions" role="group" aria-label="Ações simuladas de moderação">
+              <button class="network-action approve" type="button" (click)="decideNetwork(record.id, 'Approved')">Aprovar</button>
+              <button class="network-action" type="button" (click)="decideNetwork(record.id, 'Rejected')">Rejeitar</button>
+              <button class="network-action" type="button" (click)="decideNetwork(record.id, 'Suspended')">Suspender</button>
+            </div>
+          }
+        </article>
+      }
+    }
+  </section>
+
+  <section class="about-panel" id="sobre" aria-labelledby="about-title">
+    <p class="eyebrow">Sobre o AMPARO</p>
+    <h2 id="about-title">Informação para ampliar suas possibilidades.</h2>
+    <p>
+      O AMPARO é um protótipo independente desenvolvido para o Hackathon de Natal Papo de Dev RJ
+      2026. A experiência demonstra como serviços de proteção, acolhimento, assistência e autonomia
+      podem se complementar.
+    </p>
+    <p>
+      Não é um serviço oficial de emergência e não recebe chamados. A demonstração usa dados
+      fictícios. O catálogo público é um recorte inicial de instituições com fonte revisada.
+    </p>
+  </section>
+</main>
+<footer class="shell site-footer">
+  <strong>AMPARO</strong>
+  <p>Nenhuma mulher precisa enfrentar a violência sozinha.</p>
+  <span>Protótipo · Rio de Janeiro</span>
+</footer>
