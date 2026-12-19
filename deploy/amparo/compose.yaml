@@ -1,0 +1,46 @@
+name: amparo
+
+services:
+  api:
+    image: amparo-api:local
+    build:
+      context: ../../src/backend
+      dockerfile: Dockerfile.amparo
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+    expose:
+      - "8080"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  web:
+    image: amparo-web:local
+    build:
+      context: ../../src/frontend
+      dockerfile: Dockerfile.amparo
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:${AMPARO_HTTP_PORT:-18080}:8080"
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  edge:
+    image: caddy:2.11.9-alpine
+    depends_on:
+      - web
+    ports:
+      - "143.95.2.226:443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  caddy_data:
+  caddy_config:

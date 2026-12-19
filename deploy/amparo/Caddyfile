@@ -1,0 +1,19 @@
+{
+    auto_https disable_redirects
+}
+
+amparo.143-95-2-226.sslip.io {
+    tls {
+        issuer acme {
+            disable_http_challenge
+        }
+    }
+
+    header Referrer-Policy "no-referrer"
+    header X-Content-Type-Options "nosniff"
+
+    reverse_proxy web:8080 {
+        header_up -X-Forwarded-For
+        header_up -X-Real-IP
+    }
+}
