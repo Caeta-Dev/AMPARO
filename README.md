@@ -8,6 +8,7 @@
 - Área de atuação: desenvolvimento full stack
 - Formato: aplicação web
 - Pitch: descritivo no documento complementar
+- Perfil para divulgação em caso de premiação: [GitHub @J-Caeta](https://github.com/J-Caeta)
 
 ## Sobre o projeto
 
@@ -91,6 +92,8 @@ Não há variáveis de ambiente obrigatórias para a execução local descrita a
 Não interprete cobertura como disponibilidade de atendimento. Não use os exemplos da Rede como dados reais.
 
 ## Organização do projeto
+
+Este repositório também conserva o DeployLab, iniciado em 14/12/2026 como uma API .NET mínima para validar publicação: responde em `/`, `/health` e `/version` e tem Dockerfile e Compose próprios. Não contém funcionalidades de negócio do AMPARO, não é usado pela aplicação publicada e não integra esta entrega. O histórico específico do AMPARO começa em 16/12/2026, data de início da competição; os arquivos do DeployLab foram preservados sem alterações. A configuração compartilhada de Nginx da VPS fica fora deste repositório.
 
 - `src/backend/`: API e camadas de domínio, aplicação e infraestrutura.
 - `src/frontend/`: aplicação Angular.
