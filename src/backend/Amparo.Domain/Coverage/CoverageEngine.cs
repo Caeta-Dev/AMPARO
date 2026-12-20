@@ -54,7 +54,7 @@ public static class CoverageEngine
         var selected = new List<Candidate>(MaxInstitutionsPerAlternative);
         Visit(0);
         alternatives.Sort(CompareAlternatives);
-        return new(requested, alternatives.ToArray());
+        return new(requested, RemoveRedundantAlternatives(alternatives));
 
         void Visit(int start)
         {
@@ -89,6 +89,27 @@ public static class CoverageEngine
             if (comparison != 0) return comparison;
         }
         return 0;
+    }
+
+    private static CoverageAlternative[] RemoveRedundantAlternatives(List<CoverageAlternative> alternatives)
+    {
+        var minimalInstitutionCounts = new Dictionary<string, int>(StringComparer.Ordinal);
+        var result = new List<CoverageAlternative>();
+        foreach (var alternative in alternatives)
+        {
+            var coverageKey = string.Join("\0", alternative.CoveredCategoryIds);
+            if (!minimalInstitutionCounts.TryGetValue(coverageKey, out var minimumCount))
+            {
+                minimalInstitutionCounts.Add(coverageKey, alternative.Institutions.Count);
+                result.Add(alternative);
+            }
+            else if (alternative.Institutions.Count == minimumCount)
+            {
+                result.Add(alternative);
+            }
+        }
+
+        return result.ToArray();
     }
 
     private sealed record Candidate(Institution Institution, HashSet<string> CategoryIds);

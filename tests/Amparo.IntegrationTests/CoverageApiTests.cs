@@ -39,18 +39,22 @@ public sealed class CoverageApiTests(CatalogApiFixture fixture) : IClassFixture<
     }
 
     [Fact]
-    public async Task PublicPreviewUsesOnlyCuratedNudemAndReturnsExplicitGaps()
+    public async Task PublicPreviewUsesCuratedServicesAndReturnsExplicitGaps()
     {
         using var response = await Post("/api/coverage/preview", CompleteRequest);
         response.EnsureSuccessStatusCode();
         using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         Assert.False(json.RootElement.GetProperty("isSynthetic").GetBoolean());
-        var best = Assert.Single(json.RootElement.GetProperty("alternatives").EnumerateArray());
-        Assert.Equal("nudem-rj", Assert.Single(best.GetProperty("institutions").EnumerateArray()).GetProperty("id").GetString());
-        Assert.Equal("Avenida Marechal Câmara, 271, Centro, Rio de Janeiro, RJ",
-            best.GetProperty("institutions")[0].GetProperty("publicAddress").GetString());
-        Assert.Equal("juridico", Assert.Single(json.RootElement.GetProperty("coveredCategoryIds").EnumerateArray()).GetString());
-        Assert.Equal(new[] { "psicossocial", "qualificacao" }, json.RootElement.GetProperty("missingCategoryIds").EnumerateArray().Select(x => x.GetString()));
+        var best = json.RootElement.GetProperty("alternatives")[0];
+        Assert.InRange(best.GetProperty("institutions").GetArrayLength(), 1, 2);
+        Assert.Equal(new[] { "juridico", "psicossocial" },
+            best.GetProperty("coveredCategoryIds").EnumerateArray().Select(x => x.GetString()));
+        Assert.Equal(new[] { "qualificacao" },
+            best.GetProperty("missingCategoryIds").EnumerateArray().Select(x => x.GetString()));
+        var alternatives = json.RootElement.GetProperty("alternatives").EnumerateArray().ToArray();
+        Assert.Equal(5, alternatives.Length);
+        Assert.Equal(5, alternatives.SelectMany(x => x.GetProperty("institutions").EnumerateArray())
+            .Select(x => x.GetProperty("id").GetString()).Distinct().Count());
         Assert.DoesNotContain("demo-instituicao", json.RootElement.GetRawText());
     }
 

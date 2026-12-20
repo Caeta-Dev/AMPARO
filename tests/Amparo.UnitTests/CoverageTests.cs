@@ -32,9 +32,8 @@ public sealed class CoverageTests
         Assert.Equal(new[] { "a", "b" }, best.Institutions.Select(x => x.Id));
         Assert.Equal(3, best.CoveredCategoryIds.Count);
         Assert.Empty(best.MissingCategoryIds);
-        var overlapping = result.Alternatives.Single(x => x.Institutions.Select(i => i.Id).SequenceEqual(new[] { "a", "c" }));
-        Assert.Equal(2, overlapping.CoveredCategoryIds.Count);
-        Assert.Equal(new[] { "qualificacao" }, overlapping.MissingCategoryIds);
+        Assert.DoesNotContain(result.Alternatives,
+            x => x.Institutions.Select(i => i.Id).SequenceEqual(new[] { "a", "c" }));
     }
 
     [Fact]
@@ -63,7 +62,7 @@ public sealed class CoverageTests
         var c = Institution("c", "juridico");
         var first = Calculate(Catalog(c, b, a), ["juridico"]);
         var second = Calculate(Catalog(a, c, b), ["juridico"]);
-        var expected = new[] { "a", "b", "c", "a+b", "a+c", "b+c", "a+b+c" };
+        var expected = new[] { "a", "b", "c" };
         Assert.Equal(expected, first.Alternatives.Select(Key));
         Assert.Equal(expected, second.Alternatives.Select(Key));
     }
@@ -79,6 +78,17 @@ public sealed class CoverageTests
         Assert.All(result.Alternatives, x => Assert.NotEmpty(x.MissingCategoryIds));
         Assert.Equal(3, result.Alternatives[0].CoveredCategoryIds.Count);
         Assert.Equal(result.Alternatives.Count, result.Alternatives.Select(Key).Distinct().Count());
+    }
+
+    [Fact]
+    public void AlternativesWithSameCoverageKeepOnlyMinimalInstitutionSets()
+    {
+        var result = Calculate(Catalog(Institution("a", "juridico", "psicossocial"),
+            Institution("b", "juridico", "psicossocial"), Institution("c", "juridico")),
+            ["juridico", "psicossocial"]);
+
+        Assert.Equal(new[] { "a", "b", "c" }, result.Alternatives.Select(Key));
+        Assert.All(result.Alternatives, x => Assert.Single(x.Institutions));
     }
 
     [Fact]

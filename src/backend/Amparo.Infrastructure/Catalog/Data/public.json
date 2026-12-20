@@ -38,6 +38,90 @@
       "offerings": [
         { "categoryId": "juridico", "municipalityIds": ["3304557"], "modality": "InPerson" }
       ]
+    },
+    {
+      "id": "ceam-chiquinha-gonzaga",
+      "name": "CEAM e NEAP Chiquinha Gonzaga — Prefeitura do Rio",
+      "publicAddress": "Rua Benedito Hipólito, 125, Centro, Rio de Janeiro, RJ",
+      "publicLocation": null,
+      "municipalityId": "3304557",
+      "isSynthetic": false,
+      "status": "Published",
+      "confirmation": "Confirmed",
+      "confirmedOn": "2026-12-19",
+      "source": {
+        "title": "Centros e Núcleos Especializados de Atendimento Psicoterapêutico — Portal Rio 1746",
+        "reference": "https://www.1746.rio/hc/pt-br/articles/10822525921051-Centros-e-N%C3%BAcleos-Especializados-de-Atendimento-Psicoterap%C3%AAutico-CEAMs-e-NEAPs",
+        "consultedOn": "2026-12-19",
+        "license": "Licença de conteúdo não informada; fatos institucionais resumidos com atribuição."
+      },
+      "offerings": [
+        { "categoryId": "juridico", "municipalityIds": ["3304557"], "modality": "InPerson" },
+        { "categoryId": "psicossocial", "municipalityIds": ["3304557"], "modality": "InPerson" }
+      ]
+    },
+    {
+      "id": "ceam-tia-gaucha",
+      "name": "CEAM e NEAP Tia Gaúcha — Prefeitura do Rio",
+      "publicAddress": "Avenida Isabel, 136, Santa Cruz, Rio de Janeiro, RJ",
+      "publicLocation": null,
+      "municipalityId": "3304557",
+      "isSynthetic": false,
+      "status": "Published",
+      "confirmation": "Confirmed",
+      "confirmedOn": "2026-12-19",
+      "source": {
+        "title": "Centros e Núcleos Especializados de Atendimento Psicoterapêutico — Portal Rio 1746",
+        "reference": "https://www.1746.rio/hc/pt-br/articles/10822525921051-Centros-e-N%C3%BAcleos-Especializados-de-Atendimento-Psicoterap%C3%AAutico-CEAMs-e-NEAPs",
+        "consultedOn": "2026-12-19",
+        "license": "Licença de conteúdo não informada; fatos institucionais resumidos com atribuição."
+      },
+      "offerings": [
+        { "categoryId": "juridico", "municipalityIds": ["3304557"], "modality": "InPerson" },
+        { "categoryId": "psicossocial", "municipalityIds": ["3304557"], "modality": "InPerson" }
+      ]
+    },
+    {
+      "id": "ciam-marcia-lyra",
+      "name": "CIAM Márcia Lyra — Secretaria de Estado da Mulher",
+      "publicAddress": "Rua Regente Feijó, 15, Centro, Rio de Janeiro, RJ",
+      "publicLocation": null,
+      "municipalityId": "3304557",
+      "isSynthetic": false,
+      "status": "Published",
+      "confirmation": "Confirmed",
+      "confirmedOn": "2026-12-19",
+      "source": {
+        "title": "No estado mais feminino do país, Secretaria da Mulher já impactou mais de 1,3 milhão de pessoas",
+        "reference": "https://www.rj.gov.br/secmulher/node/404",
+        "consultedOn": "2026-12-19",
+        "license": "Licença de conteúdo não informada; fatos institucionais resumidos com atribuição."
+      },
+      "offerings": [
+        { "categoryId": "juridico", "municipalityIds": ["3304557"], "modality": "InPerson" },
+        { "categoryId": "psicossocial", "municipalityIds": ["3304557"], "modality": "InPerson" }
+      ]
+    },
+    {
+      "id": "crmm-mare-carminha-rosa",
+      "name": "Centro de Referência de Mulheres da Maré Carminha Rosa — UFRJ",
+      "publicAddress": "Rua 17, s/n, Vila do João, Maré, Rio de Janeiro, RJ",
+      "publicLocation": null,
+      "municipalityId": "3304557",
+      "isSynthetic": false,
+      "status": "Published",
+      "confirmation": "Confirmed",
+      "confirmedOn": "2026-12-19",
+      "source": {
+        "title": "Centro de Referência de Mulheres da Maré Carminha Rosa — UFRJ",
+        "reference": "https://crmm.nepp-dh.ufrj.br/apresentacao.html",
+        "consultedOn": "2026-12-19",
+        "license": "Licença de conteúdo não informada; fatos institucionais resumidos com atribuição."
+      },
+      "offerings": [
+        { "categoryId": "juridico", "municipalityIds": ["3304557"], "modality": "InPerson" },
+        { "categoryId": "psicossocial", "municipalityIds": ["3304557"], "modality": "InPerson" }
+      ]
     }
   ]
 }

@@ -38,17 +38,10 @@
   text-decoration: none;
 }
 .brand-symbol {
-  display: grid;
-  place-items: center;
-  width: 36px;
+  display: block;
+  width: 42px;
   height: 42px;
-  background: var(--plum);
-  border-radius: 18px 18px 18px 3px;
-  color: white;
-  font:
-    italic 2rem Georgia,
-    serif;
-  letter-spacing: 0;
+  flex: 0 0 auto;
 }
 .hero {
   display: grid;
@@ -258,9 +251,8 @@
     gap: 0.4rem;
   }
   .brand-symbol {
-    width: 28px;
-    height: 34px;
-    font-size: 1.6rem;
+    width: 32px;
+    height: 32px;
   }
   .hero {
     padding: 2.5rem 0;

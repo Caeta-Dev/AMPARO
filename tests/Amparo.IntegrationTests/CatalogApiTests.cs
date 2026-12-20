@@ -67,14 +67,17 @@ public sealed class CatalogApiTests(CatalogApiFixture fixture) : IClassFixture<C
     }
 
     [Fact]
-    public async Task PublicCatalogContainsOnlyTheCuratedNudemRecord()
+    public async Task PublicCatalogContainsOnlyCuratedNonSyntheticRecords()
     {
         using var response = await fixture.Client.GetAsync("/api/institutions?municipalityId=3304557&categoryId=juridico");
         response.EnsureSuccessStatusCode();
         Assert.True(response.Headers.CacheControl?.NoStore);
         using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         Assert.False(json.RootElement.GetProperty("isSynthetic").GetBoolean());
-        var item = Assert.Single(json.RootElement.GetProperty("items").EnumerateArray());
+        var items = json.RootElement.GetProperty("items").EnumerateArray().ToArray();
+        Assert.Equal(5, items.Length);
+        Assert.All(items, item => Assert.False(item.GetProperty("isSynthetic").GetBoolean()));
+        var item = Assert.Single(items, x => x.GetProperty("id").GetString() == "nudem-rj");
         Assert.Equal("nudem-rj", item.GetProperty("id").GetString());
         Assert.False(item.GetProperty("isSynthetic").GetBoolean());
         Assert.Equal("https://defensoria.rj.def.br/Cidadao/NUDEM", item.GetProperty("source").GetProperty("reference").GetString());
@@ -91,9 +94,27 @@ public sealed class CatalogApiTests(CatalogApiFixture fixture) : IClassFixture<C
     }
 
     [Fact]
-    public async Task PublicCatalogDoesNotClaimUnverifiedCategories()
+    public async Task PublicCatalogPsychosocialServicesHaveOfficialSourceAndAddress()
     {
         using var response = await fixture.Client.GetAsync("/api/institutions?categoryId=psicossocial");
+        response.EnsureSuccessStatusCode();
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        var items = json.RootElement.GetProperty("items").EnumerateArray().ToArray();
+        Assert.Equal(4, items.Length);
+        Assert.All(items, item =>
+        {
+            Assert.False(item.GetProperty("isSynthetic").GetBoolean());
+            Assert.False(string.IsNullOrWhiteSpace(item.GetProperty("publicAddress").GetString()));
+            Assert.StartsWith("https://", item.GetProperty("source").GetProperty("reference").GetString());
+            Assert.Contains(item.GetProperty("offerings").EnumerateArray(), offering =>
+                offering.GetProperty("categoryId").GetString() == "psicossocial");
+        });
+    }
+
+    [Fact]
+    public async Task PublicCatalogDoesNotClaimUnverifiedCategories()
+    {
+        using var response = await fixture.Client.GetAsync("/api/institutions?categoryId=protecao");
         response.EnsureSuccessStatusCode();
         using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         Assert.Empty(json.RootElement.GetProperty("items").EnumerateArray());

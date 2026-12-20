@@ -82,6 +82,19 @@ describe('Jornada de apoio', () => {
     app.toggleCategory('juridico');
   }
 
+  function flushOpportunities() {
+    http.expectOne('/api/opportunities').flush({
+      referenceDate: '2026-12-19',
+      openEnrollments: [
+        { id: 'open-rj', title: 'Especialização pública', provider: 'Universidade pública', description: 'Formação gratuita.', modality: 'Remota', audience: 'Público definido em edital.', requirements: 'Graduação conforme edital.', enrollmentStatus: 'Inscrições abertas', enrollmentDeadline: '2026-12-28', reviewedOn: '2026-12-19', officialUrl: 'https://example.org/edital', municipality: 'Rio de Janeiro (EaD)' },
+      ],
+      catalogsToConsult: [
+        { id: 'course-1', title: 'Cursos FAETEC Realengo', provider: 'FAETEC', description: 'Consulte próximas turmas.', modality: 'Presencial', audience: 'Jovens e adultos.', requirements: 'Consulte o edital.', enrollmentStatus: 'Consulte próximas turmas', enrollmentDeadline: null, reviewedOn: '2026-12-19', officialUrl: 'https://example.org/faetec', municipality: 'Rio de Janeiro' },
+      ],
+    });
+    fixture.detectChanges();
+  }
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [App],
@@ -92,6 +105,7 @@ describe('Jornada de apoio', () => {
     app = fixture.componentInstance;
     fixture.detectChanges();
     flushOptions();
+    flushOpportunities();
   });
   afterEach(() => {
     fixture.destroy();
@@ -111,20 +125,21 @@ describe('Jornada de apoio', () => {
     expect(element.querySelector('input[type="text"], textarea, input[type="file"]')).toBeNull();
   });
 
-  it('mostra somente oportunidades fictícias e filtra sem candidatura', () => {
+  it('mostra oportunidades públicas, separa editais abertos de próximas turmas e filtra sem candidatura', () => {
     const element = fixture.nativeElement as HTMLElement;
     const mural = element.querySelector('app-recomeco')!;
-    expect(mural.querySelectorAll('.opportunity-card')).toHaveLength(3);
-    expect(mural.querySelectorAll('.demo-tag')).toHaveLength(3);
-    expect(mural.textContent).toContain('não recebe candidaturas');
+    expect(mural.querySelectorAll('.opportunity-card')).toHaveLength(2);
+    expect(mural.textContent).toContain('Inscrições com prazo publicado');
+    expect(mural.textContent).toContain('Programas e próximas turmas');
+    expect(mural.textContent).toContain('não recebe inscrições');
     expect(mural.querySelector('form, input, textarea, a[href^="mailto:"]')).toBeNull();
     const select = mural.querySelector('select')!;
     select.value = 'Remota';
     select.dispatchEvent(new Event('change'));
     fixture.detectChanges();
     expect(mural.querySelectorAll('.opportunity-card')).toHaveLength(1);
-    expect(mural.textContent).toContain('Trilha inicial de escrita profissional');
-    expect(mural.textContent).not.toContain('Oficina introdutória de ferramentas digitais');
+    expect(mural.textContent).toContain('Especialização pública');
+    expect(mural.textContent).not.toContain('Cursos FAETEC Realengo');
   });
 
   it('exige município e categoria antes de consultar', () => {

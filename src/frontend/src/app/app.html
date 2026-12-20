@@ -1,7 +1,7 @@
 <a class="skip-link" href="#busca">Ir para a busca de apoio</a>
 <header class="site-header shell">
   <a class="brand" href="#inicio" aria-label="AMPARO, início"
-    ><span class="brand-symbol" aria-hidden="true">a</span>AMPARO</a
+    ><img class="brand-symbol" src="amparo-mark.svg" alt="" aria-hidden="true" />AMPARO</a
   >
   <nav aria-label="Navegação principal">
     <a href="#busca">Encontrar apoio</a><a href="#recomeco">Recomeço</a><a href="#rede">Rede (demo)</a><a href="#sobre">Sobre o projeto</a>
@@ -261,8 +261,8 @@
               >
             </div>
             <p class="small muted">
-              Ordenadas por cobertura, menor número de instituições e identificador. Você escolhe
-              como prosseguir.
+                Ordenadas por cobertura e menor número de instituições. Combinações que não ampliam
+                a cobertura são omitidas; opções empatadas continuam disponíveis.
             </p>
             @for (alternative of preview.alternatives; track $index; let index = $index) {
               <details class="alternative" [open]="index === 0">
@@ -315,7 +315,7 @@
               <section class="map-panel" aria-labelledby="map-title">
                 <p class="eyebrow">Mapa de serviços</p>
                 <h3 id="map-title">Endereços públicos no mapa</h3>
-                <p class="small muted">O marcador representa um ponto de endereço do geocodificador municipal; ele não confirma a entrada do edifício. Confira a localização e as condições diretamente com a instituição.</p>
+                <p class="small muted">O mapa inclui apenas instituições com coordenadas conferidas em fonte oficial. Neste resultado, {{ mappedInstitutions().length }} de {{ institutions().length }} têm ponto confirmado no mapa; a lista abaixo reúne todas. O marcador mostra um ponto de endereço e não confirma a entrada do edifício.</p>
                 <p class="map-privacy">Ao carregar, seu navegador solicita imagens de mapa ao OpenStreetMap. O provedor recebe seu endereço IP e a origem do site. A lista de instituições continua disponível abaixo.</p>
                 <ul class="map-sources">
                   @for (institution of mappedInstitutions(); track institution.id) {

@@ -10,7 +10,7 @@ O município-piloto é Rio de Janeiro, RJ, código 3304557, conferido na [API de
 
 As categorias iniciais são jurídico, psicossocial, proteção, assistência social e qualificação, derivadas da especificação do projeto. As categorias proteção e assistência social não têm instituições no seed demonstrativo, permitindo exercitar resultados vazios. Ausência no catálogo não significa inexistência do serviço.
 
-O catálogo público contém município, categorias e o primeiro registro institucional descrito abaixo. Uma seleção sem registros continua sendo resposta válida e não indica falha de integração. Novas instituições dependem da validação individual da fonte, licença, abrangência e campos públicos autorizados.
+O catálogo público contém município, categorias e registros institucionais descritos abaixo. Cada instituição exige validação individual de fonte, licença, abrangência e campos públicos autorizados. Uma seleção sem registros continua sendo resposta válida e não indica falha de integração.
 
 ### Primeiro registro público: NUDEM
 
@@ -21,6 +21,21 @@ O nome, a finalidade e o endereço público institucional foram cruzados com a p
 A [página de termos de uso da Defensoria](https://www.defensoria.rj.def.br/institucional/termos-de-uso) não declara licença específica para reutilização do conteúdo editorial. O campo `license` registra essa ausência explicitamente. Apenas fatos institucionais curtos foram resumidos com atribuição e referência oficial; não foram reproduzidos textos, imagens ou bases de dados. Não há telefone, e-mail pessoal, horário, vaga ou disponibilidade no seed nem na resposta. A coordenada pública de endereço e sua fonte municipal estão registradas abaixo. `Confirmed` e `confirmedOn` representam revisão editorial da fonte nesta data, não contato direto com o serviço nem confirmação operacional. A interface orienta a confirmar condições com a instituição.
 
 O link “Pesquisar endereço no OpenStreetMap” abre uma busca pelo endereço institucional. O mapa integrado usa o ponto de endereço municipal abaixo, com fonte e limite de precisão explícitos.
+
+### Ampliação do catálogo público
+
+Em 19/12/2026, foram adicionados quatro serviços com endereços públicos e categorias respaldadas por fontes institucionais; build, testes e publicação foram concluídos pelo responsável. O Portal Rio 1746 informa que CEAMs oferecem acompanhamento psicossocial e orientação jurídica, publica endereço para CEAM/NEAP Chiquinha Gonzaga e Tia Gaúcha e descreve os serviços. A Secretaria de Estado da Mulher descreve os serviços de atendimento e publica o endereço do CIAM Márcia Lyra. A UFRJ descreve acompanhamento psicossocial e jurídico oferecido pelo Centro de Referência da Maré; o endereço público da unidade foi conferido na lista de serviços do CEDIM-RJ. A API pública atual respondeu com os cinco registros, todos marcados como públicos e sintéticos=false.
+
+| Identificador | Instituição | Endereço público | Categorias | Fonte principal |
+| --- | --- | --- | --- | --- |
+| `ceam-chiquinha-gonzaga` | CEAM e NEAP Chiquinha Gonzaga — Prefeitura do Rio | Rua Benedito Hipólito, 125, Centro | Jurídico, psicossocial | [Portal Rio 1746](https://www.1746.rio/hc/pt-br/articles/10822525921051-Centros-e-N%C3%BAcleos-Especializados-de-Atendimento-Psicoterap%C3%AAutico-CEAMs-e-NEAPs) |
+| `ceam-tia-gaucha` | CEAM e NEAP Tia Gaúcha — Prefeitura do Rio | Avenida Isabel, 136, Santa Cruz | Jurídico, psicossocial | [Portal Rio 1746](https://www.1746.rio/hc/pt-br/articles/10822525921051-Centros-e-N%C3%BAcleos-Especializados-de-Atendimento-Psicoterap%C3%AAutico-CEAMs-e-NEAPs) |
+| `ciam-marcia-lyra` | CIAM Márcia Lyra — Secretaria de Estado da Mulher | Rua Regente Feijó, 15, Centro | Jurídico, psicossocial | [Secretaria de Estado da Mulher](https://www.rj.gov.br/secmulher/node/404) |
+| `crmm-mare-carminha-rosa` | Centro de Referência de Mulheres da Maré Carminha Rosa — UFRJ | Rua 17, s/n, Vila do João, Maré | Jurídico, psicossocial | [UFRJ — apresentação do centro](https://crmm.nepp-dh.ufrj.br/apresentacao.html); endereço conferido na [rede de atendimento CEDIM-RJ](https://www.cedim.rj.gov.br/servicos.asp) |
+
+As categorias são resumidas dos serviços descritos pelas fontes e não indicam vaga ou disponibilidade. Os fatos foram resumidos com atribuição; as páginas consultadas não informam uma licença geral de reutilização, portanto não foi copiado texto editorial. Telefones, e-mails e horários foram omitidos do seed para reduzir manutenção de contato e evitar dados desatualizados. O campo `confirmedOn` registra a revisão da fonte, não uma confirmação operacional feita com as unidades.
+
+Somente o NUDEM tem `publicLocation` neste momento, porque seu ponto foi geocodificado e conferido em fonte municipal. Os quatro novos registros têm endereço textual, mas coordenadas nulas. O mapa informa quantos serviços da lista têm ponto validado; a lista e a busca textual por endereço continuam disponíveis. Não atribuir coordenadas aproximadas como se fossem oficiais.
 
 ### Localização pública do NUDEM
 
@@ -52,7 +67,7 @@ Datas e estados de confirmação nos registros sintéticos são valores fixos do
 | --- | --- |
 | /api/municipalities | Município-piloto configurado |
 | /api/categories | Categorias fechadas |
-| /api/institutions | Instituições públicas elegíveis; neste recorte, NUDEM para apoio jurídico |
+| /api/institutions | Instituições públicas elegíveis no município selecionado |
 | /api/institutions/{id} | Detalhe público elegível ou 404 |
 | /api/demo/municipalities | Município usado na demonstração |
 | /api/demo/categories | Categorias usadas na demonstração |
@@ -83,11 +98,13 @@ O catálogo cobre RN-03 a RN-07 na parte da API e oferece uma base textual para 
 
 Os testes preparados cobrem elegibilidade, prazo de revisão, isolamento dos catálogos, filtros pela abrangência da oferta, desempate estável por id, ausência de resultados, dados fictícios marcados, fontes, respostas 400/404 e health check. Os testes HTTP iniciam Kestrel em porta dinâmica de loopback e encerram a aplicação ao terminar. Não há dependência nova de pacote.
 
-Antes da inclusão do NUDEM, o responsável apresentou duas consultas HTTP manuais. `/api/institutions` retornou `isSynthetic=false` e lista vazia; esse resultado não descreve mais o seed atual. `/api/demo/institutions?categoryId=juridico` retornou as instituições A e C, com marcação fictícia, fontes locais e ofertas esperadas. Após a inclusão, apresentou `GET /api/institutions` com HTTP 200 e apenas `nudem-rj`, classificado como público, com fonte oficial, data de consulta, apoio jurídico presencial e aviso para confirmar condições. A resposta incluiu `Cache-Control: no-store,no-cache`.
+Antes da inclusão do NUDEM, o responsável apresentou duas consultas HTTP manuais. `/api/institutions` retornou `isSynthetic=false` e lista vazia; esse resultado não descreve o seed atual. `/api/demo/institutions?categoryId=juridico` retornou as instituições A e C, com marcação fictícia, fontes locais e ofertas esperadas. Após a inclusão do NUDEM, apresentou `GET /api/institutions` com HTTP 200 e `nudem-rj` classificado como público, com fonte oficial, data de consulta, apoio jurídico presencial e aviso para confirmar condições. A resposta incluiu `Cache-Control: no-store,no-cache`. Esse registro histórico precede a ampliação do catálogo em 19/12/2026; consultas atuais podem retornar os outros quatro registros documentados acima.
 
-O responsável apresentou `dotnet build Amparo.sln` concluído com sucesso em 12,1 segundos e `dotnet test Amparo.sln --no-build` com 42 testes aprovados, zero falhas e zero ignorados, em 5,5 segundos. Também confirmou a API iniciada na porta 5164 em Development. A execução HTTP local e os testes de integração emitiram o aviso de porta HTTPS não determinada. HTTPS e hospedagem continuam sem validação.
+O responsável apresentou `dotnet build Amparo.sln` concluído com sucesso em 12,1 segundos e `dotnet test Amparo.sln --no-build` com 42 testes aprovados, zero falhas e zero ignorados, em 5,5 segundos. Também confirmou a API iniciada na porta 5164 em Development. A execução HTTP local e os testes de integração emitiram o aviso de porta HTTPS não determinada. Essa evidência é histórica; a implantação HTTPS foi validada posteriormente.
 
 Após a inclusão do NUDEM, o responsável apresentou novo `dotnet build Amparo.sln` concluído em 14,7 segundos e `dotnet test Amparo.sln --no-build` com 93 testes aprovados, zero falhas e zero ignorados, em 7,0 segundos. Os testes incluem a resposta pública do catálogo e a prévia de cobertura com jurídico coberto e lacunas explícitas. O perfil HTTP dos testes ainda emite aviso de porta HTTPS não determinada. O Codex não executou esses comandos.
+
+Na ampliação do catálogo, em 19/12/2026, o responsável confirmou build .NET sem avisos e 98 testes aprovados, além do build Angular e 19 testes aprovados. Após o deploy, consultou a API pública HTTPS e recebeu os cinco registros institucionais documentados nesta página; `/health` respondeu HTTP 200. O único ponto geográfico validado continua sendo o do NUDEM. A tela publicada não foi inspecionada visualmente nesta etapa.
 
 Conforme o fluxo combinado, os comandos de verificação são executados pelo responsável na raiz do projeto, após encerrar qualquer instância anterior da API.
 
@@ -105,6 +122,6 @@ Invoke-RestMethod -Uri "$baseUri/api/demo/institutions?municipalityId=3304557&ca
 Invoke-RestMethod -Uri "$baseUri/api/institutions" | ConvertTo-Json -Depth 8
 ```
 
-O primeiro resultado deve trazer A e C, com marcação fictícia e fontes locais. O segundo deve trazer `isSynthetic=false` e apenas `nudem-rj`, enquanto a fonte estiver dentro do prazo de revisão configurado. Exemplos adicionais estão em `src/backend/Amparo.Api/Amparo.Api.http`.
+O primeiro resultado deve trazer A e C, com marcação fictícia e fontes locais. O segundo deve trazer `isSynthetic=false`, registros públicos com fonte revisada e sem dados sintéticos. Enquanto as fontes estiverem dentro do prazo, a resposta inclui os serviços descritos neste documento. Exemplos adicionais estão em `src/backend/Amparo.Api/Amparo.Api.http`.
 
 Nenhuma operação de Git ou alteração de DeployLab, Dockerfile ou Compose faz parte deste incremento.

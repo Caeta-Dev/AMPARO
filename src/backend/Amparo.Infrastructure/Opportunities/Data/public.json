@@ -1,0 +1,58 @@
+[
+  {
+    "id": "fiocruz-mestrado-violencias-2027",
+    "title": "Mestrado profissional em Enfrentamento das Violências contra Mulheres em Favelas e Periferias",
+    "provider": "Fundação Oswaldo Cruz e Ministério das Cidades",
+    "description": "Formação gratuita presencial no Rio de Janeiro e em Brasília. O anúncio informa 30 vagas e inscrições de 25/11/2026 a 11/01/2027; condições devem ser confirmadas no edital definitivo.",
+    "modality": "Presencial",
+    "audience": "Mulheres com graduação que residam ou desenvolvam atividade comprovada em favelas ou periferias, conforme edital.",
+    "requirements": "Graduação concluída e comprovação de vínculo territorial conforme edital.",
+    "enrollmentStatus": "Inscrições abertas",
+    "enrollmentDeadline": "2027-01-11",
+    "reviewedOn": "2026-12-19",
+    "officialUrl": "https://www.gov.br/cidades/pt-br/assuntos/noticias-1/noticia-mcid-n-2422/",
+    "municipality": "Rio de Janeiro e Brasília"
+  },
+  {
+    "id": "fiocruz-especializacao-periferia-mulheres-2027",
+    "title": "Especialização Prevenção da Violência contra Mulheres: Gênero, Masculinidades e Territórios",
+    "provider": "Fundação Oswaldo Cruz e Ministério das Cidades",
+    "description": "Especialização gratuita a distância, com duração de 12 meses e 1.000 vagas. Inscrições anunciadas de 06/12/2026 a 15/01/2027; condições sujeitas ao edital definitivo.",
+    "modality": "Remota",
+    "audience": "Prioridade para pessoas atuantes em favelas, periferias, movimentos sociais e políticas públicas, conforme edital.",
+    "requirements": "Graduação concluída; critérios e ações afirmativas devem ser conferidos no edital.",
+    "enrollmentStatus": "Inscrições abertas",
+    "enrollmentDeadline": "2027-01-15",
+    "reviewedOn": "2026-12-19",
+    "officialUrl": "https://www.gov.br/cidades/pt-br/assuntos/noticias-1/noticia-mcid-n-2422/",
+    "municipality": "Rio de Janeiro e demais localidades (EaD)"
+  },
+  {
+    "id": "ufrrj-politicas-publicas-genero-2027",
+    "title": "Especialização em Políticas Públicas e Enfrentamento à Violência de Gênero",
+    "provider": "Universidade Federal Rural do Rio de Janeiro e Ministério das Mulheres",
+    "description": "Especialização gratuita a distância, com 405 horas e início previsto para março de 2027. Inscrições anunciadas até 28/12/2026; público restrito definido em edital.",
+    "modality": "Remota",
+    "audience": "Segmentos específicos de profissionais, conselheiras, fóruns e organizações/movimentos de mulheres com atuação comprovada, conforme edital. Não é uma formação aberta ao público geral.",
+    "requirements": "Graduação concluída e pertencimento a um dos segmentos previstos no edital oficial.",
+    "enrollmentStatus": "Inscrições abertas",
+    "enrollmentDeadline": "2026-12-28",
+    "reviewedOn": "2026-12-19",
+    "officialUrl": "https://www.gov.br/mulheres/pt-br/central-de-conteudos/noticias/2026/dezembro/especializacao-em-politicas-publicas-e-enfrentamento-a-violencia-de-genero-recebe-inscricoes-ate-28-de-dezembro",
+    "municipality": "Rio de Janeiro e demais localidades (EaD)"
+  },
+  {
+    "id": "faetec-realengo",
+    "title": "Cursos gratuitos da unidade FAETEC Realengo",
+    "provider": "Fundação de Apoio à Escola Técnica (FAETEC)",
+    "description": "Unidade inaugurada em dezembro de 2026 com cursos gratuitos de oferta semestral para jovens e adultos. A notícia oficial não confirma inscrições abertas nem requisitos por curso.",
+    "modality": "Presencial",
+    "audience": "Jovens e adultos interessados em ingressar, complementar ou atualizar a formação, conforme informação institucional.",
+    "requirements": "Consulte a próxima chamada para cursos, público e requisitos específicos.",
+    "enrollmentStatus": "Consulte próximas turmas",
+    "enrollmentDeadline": null,
+    "reviewedOn": "2026-12-19",
+    "officialUrl": "https://www.faetec.rj.gov.br/faetec-inaugura-escola-em-realengo-com-dez-cursos-gratuitos-e-340-vagas-por-semestre/",
+    "municipality": "Realengo, Rio de Janeiro"
+  }
+]
