@@ -31,7 +31,7 @@ public sealed class CoverageService(ICatalogRepository repository, TimeProvider 
             request.MunicipalityId, today, request.Modality?.ToString(), result.RequestedCategoryIds,
             result.RequestedCategoryIds.Count, first?.CoveredCategoryIds ?? Array.Empty<string>(),
             first?.MissingCategoryIds ?? result.RequestedCategoryIds, alternatives,
-            "Maior cobertura temática, menor quantidade de instituições e desempate por identificador. Até três instituições por alternativa.",
+            "Maior cobertura temática, menor quantidade de instituições e desempate por identificador. Combinações que não ampliam a cobertura são omitidas; empates mínimos são preservados. Até três instituições por alternativa.",
             synthetic
                 ? "Dado fictício — demonstração. As lacunas se referem apenas ao catálogo deste exemplo. Não há atendimento ou contato real."
                 : "Cobertura temática no catálogo, sem garantia de vaga, atendimento ou proteção. Confirme disponibilidade e condições com a instituição. Lacunas no catálogo não indicam inexistência de serviços.");

@@ -28,7 +28,7 @@ O motor reutiliza a elegibilidade do catálogo, incluindo publicação, confirma
 
 Instituições sem interseção com as categorias selecionadas são descartadas. O cálculo enumera as combinações de uma, duas e três instituições distintas. Para cada combinação, calcula a união das categorias solicitadas efetivamente cobertas e as categorias que faltam. As ofertas retornadas são apenas as compatíveis com município, categorias e modalidade da consulta.
 
-As alternativas são ordenadas por maior número de categorias cobertas, menor número de instituições e comparação ordinal dos identificadores ordenados. A ordem de entrada das instituições e das categorias não altera o resultado. Combinações com cobertura repetida continuam presentes, com prioridade menor quando usam mais instituições. Não há avaliação de risco ou ranking de mulheres ou bairros.
+As alternativas são ordenadas por maior número de categorias cobertas, menor número de instituições e comparação ordinal dos identificadores ordenados. Para cada conjunto idêntico de categorias cobertas, o resultado mantém as combinações com o menor número de instituições e remove combinações maiores que não ampliam a cobertura. Empates mínimos continuam disponíveis. A ordem de entrada das instituições e das categorias não altera o resultado. Não há avaliação de risco ou ranking de mulheres ou bairros.
 
 O algoritmo foi escolhido para o pequeno catálogo versionado do MVP. O número de combinações cresce de forma cúbica com o número de instituições elegíveis. Ampliação substancial do catálogo exige avaliar custo, limites de resultados e uma estratégia de busca antes de publicação. O resultado atual não é truncado silenciosamente.
 
@@ -36,7 +36,7 @@ O algoritmo foi escolhido para o pequeno catálogo versionado do MVP. O número 
 
 O envelope informa `isSynthetic`, `demonstrationLabel`, `municipalityId`, `referenceDate`, `modality`, `requestedCategoryIds`, `requestedCount`, `coveredCategoryIds`, `missingCategoryIds`, `alternatives`, `criteria` e `notice`.
 
-As categorias cobertas e lacunas do envelope correspondem à primeira alternativa da ordenação. Cada alternativa também informa suas próprias categorias cobertas e lacunas, `coveredCount`, classificação sintética e instituições com metadados de origem.
+As categorias cobertas e lacunas do envelope correspondem à primeira alternativa da ordenação. Cada alternativa também informa suas próprias categorias cobertas e lacunas, `coveredCount`, classificação sintética e instituições com metadados de origem. Combinações redundantes não aumentam o total de opções; alternativas mínimas empatadas permanecem para que a pessoa possa comparar instituições.
 
 Quando não há combinação, `alternatives` e `coveredCategoryIds` ficam vazios e todas as categorias solicitadas aparecem em `missingCategoryIds`. O catálogo público atual tem o NUDEM como primeiro registro, limitado a apoio jurídico presencial; outras categorias permanecem como lacunas neste recorte. Ausência no catálogo não comprova inexistência de serviços.
 
@@ -61,6 +61,8 @@ Os testes unitários cobrem união sem duplicação, lacunas, combinações até
 Esse conjunto atende ao incremento de RN-03, RN-06, RN-07, RN-08, RN-12 e RN-15 na API. O responsável informou que `dotnet build Amparo.sln` e `dotnet test Amparo.sln --no-build` passaram sem falhas. Não foram informados total de testes, testes ignorados ou duração desta execução. Os 42 testes anteriormente aprovados se referem ao catálogo inicial. O Codex não executou esses comandos.
 
 O responsável apresentou a saída de `POST /api/demo/coverage/preview` para jurídico, psicossocial e qualificação no município-piloto. A primeira alternativa retornou as instituições A+B, as três categorias cobertas, `coveredCount=3` e nenhuma lacuna. Envelope da alternativa e instituições mantiveram a marcação fictícia, metadados de origem e aviso de demonstração. Essa evidência confirma o cenário manual de cobertura total, sem confirmar os demais cenários ou a execução dos testes automatizados.
+
+Na revisão para reduzir alternativas repetidas, o responsável confirmou `dotnet build Amparo.sln` concluído em 2,5 segundos e `dotnet test Amparo.sln --no-build` com 99 testes aprovados, zero falhas e zero ignorados, em 3,9 segundos. Os testes de integração confirmam cinco alternativas no catálogo público atual, preservando as cinco instituições. O responsável também confirmou o build Angular e 19 testes de frontend aprovados; o build mantém apenas o aviso CommonJS do Leaflet. Essa redução está validada localmente e ainda não foi publicada.
 
 Após encerrar qualquer instância anterior da API, o responsável deve executar na raiz do projeto.
 

@@ -9,6 +9,7 @@ import {
   CoverageRequest,
   Municipality,
 } from './catalog.models';
+import { OpportunityCatalog } from './opportunity.models';
 
 @Injectable({ providedIn: 'root' })
 export class CatalogApi {
@@ -16,6 +17,10 @@ export class CatalogApi {
 
   network() {
     return this.http.get<DemoNetworkState>('/api/demo/network', { withCredentials: true });
+  }
+
+  opportunities() {
+    return this.http.get<OpportunityCatalog>('/api/opportunities').pipe(timeout(15000));
   }
 
   submitNetwork(templateId: string) {

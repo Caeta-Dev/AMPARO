@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Catalog\Data\*.json" />
+    <EmbeddedResource Include="Opportunities\Data\*.json" />
   </ItemGroup>
 
 </Project>
