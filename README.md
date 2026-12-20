@@ -116,4 +116,4 @@ Outras referências: [catálogo e mapa](docs/catalogo-inicial.md), [motor de cob
 
 ## Materiais complementares
 
-O pitch descritivo e a bibliografia estão em [docs/perguntas-projeto.md](docs/perguntas-projeto.md). As capturas atuais da versão publicada ainda precisam ser incluídas antes do envio, caso esse seja o formato escolhido para o pitch.
+O pitch descritivo, as três capturas atuais da versão publicada e a bibliografia estão em [docs/perguntas-projeto.md](docs/perguntas-projeto.md).

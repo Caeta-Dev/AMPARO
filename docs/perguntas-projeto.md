@@ -36,13 +36,21 @@ Em 19/12/2026, o responsável confirmou build .NET sem avisos, 98 testes .NET ap
 
 Uma mulher não deveria precisar contar sua história várias vezes só para descobrir onde buscar apoio. O AMPARO organiza uma busca por município e tipo de apoio, combina serviços do catálogo e mostra suas lacunas. A primeira versão apresenta os canais oficiais 190 e 180, cinco serviços institucionais do Rio e um mapa opcional com lista textual. Para demonstrar a Rede e oportunidades de autonomia sem expor ninguém, usamos somente modelos fictícios: não há atendimento, contato ou candidatura real. O AMPARO não recebe pedidos de socorro, não promete vagas e não escolhe pela mulher; oferece informações para que ela avalie como seguir. O próximo passo é validar acessibilidade e ampliar o catálogo com fontes institucionais verificadas. AMPARO: nenhuma mulher precisa enfrentar a violência sozinha.
 
-**Situação:** roteiro preparado; vídeo ainda não gravado. Se a entrega for o formato descritivo previsto pelo evento, acrescente capturas atuais da versão publicada nos espaços abaixo antes de submeter.
+**Situação:** roteiro preparado; vídeo ainda não gravado. Para o formato descritivo, as capturas abaixo foram feitas na versão publicada em 20/12/2026. O mapa foi carregado com autorização, após o aviso de que o OpenStreetMap recebe o IP e a origem do site.
 
 ### Capturas para a descrição completa
 
-- [ ] Tela inicial com canais oficiais e busca.
-- [x] Consulta pública com o marcador do NUDEM, fonte da geocodificação e atribuição visíveis no mapa carregado localmente. Ainda falta capturar a tela da versão publicada.
-- [ ] Demonstração da Rede com o rótulo de dados fictícios.
+- [x] Tela inicial publicada com canais oficiais e busca.
+
+![Versão publicada: início, canais oficiais e busca](imagens/01-inicio-producao.jpg)
+
+- [x] Consulta pública do Rio de Janeiro, com marcador do NUDEM, fonte da geocodificação e atribuição visíveis no mapa publicado.
+
+![Versão publicada: resultado do catálogo e mapa do NUDEM](imagens/03-mapa-producao.jpg)
+
+- [x] Demonstração da Rede publicada com rótulo fictício, modelos fechados e isolamento de sessão.
+
+![Versão publicada: Amparo Rede demonstrativo](imagens/02-rede-producao.jpg)
 
 ## Bibliografia
 
