@@ -23,7 +23,7 @@ O AMPARO não é um serviço de emergência nem realiza atendimento, denúncias,
 
 ## Versão entregue
 
-Identificação do commit da submissão: **registrar antes do primeiro e-mail de entrega**. O commit precisa corresponder à aplicação e aos materiais apresentados. Após o envio, preservar essa versão e manter o repositório acessível à organização até 25/12/2026.
+Commit da versão entregue: [`0840f1c`](https://github.com/Caeta-Dev/AMPARO/commit/0840f1c56c02198c3644a9a27e459fcd9e7a36c4). Esse commit corresponde à aplicação e aos materiais apresentados. Após o envio, preservar essa versão e manter o repositório acessível à organização até 25/12/2026.
 
 ## Funcionalidades e resultados
 
