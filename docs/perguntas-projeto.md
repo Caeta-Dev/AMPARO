@@ -22,35 +22,17 @@ O impacto ainda não foi medido com usuárias ou encaminhamentos reais. Próxima
 2. O motor consulta o catálogo e demonstra combinações de serviços, categorias cobertas e lacunas. A cobertura expressa compatibilidade temática do catálogo; não indica disponibilidade nem garante atendimento.
 3. A tela apresenta a lista de instituições e suas fontes. O mapa opcional mostra somente endereços com coordenadas oficiais conferidas; por enquanto, o ponto do NUDEM foi validado pelo geocodificador SIURB/CADLOG da Prefeitura do Rio. É um ponto de endereço, não uma confirmação da entrada do edifício (B5).
 4. O mapa usa tiles do OpenStreetMap somente após a visitante pedir para carregá-lo. Nesse momento, o provedor recebe o endereço IP e a origem do site. A atribuição do mapa permanece visível; a lista continua disponível sem o mapa (B6).
-5. Amparo Recomeço apresenta programas públicos, separando editais com prazo publicado de catálogos sem inscrição confirmada. A inscrição ocorre no site da instituição, fora do AMPARO. Registros vencidos ou sem revisão recente são ocultados. Amparo Rede permite submeter e moderar modelos fechados fictícios; o estado é temporário e isolado por sessão. Nenhum fluxo contata uma instituição ou pessoa.
+5. Amparo Recomeço apresenta oportunidades públicas de instituições, separando editais com prazo publicado de catálogos sem inscrição confirmada. A inscrição ocorre no site da instituição, fora do AMPARO. Registros vencidos ou sem revisão recente são ocultados. Amparo Rede permite submeter e moderar modelos fechados fictícios; o estado é temporário e isolado por sessão. No MVP, a sessão que submeteu também pode decidir o próprio registro; isso diverge da RN-09 original e não representa moderação independente. Nenhum fluxo contata uma instituição ou pessoa.
 
 O backend usa C# e ASP.NET Core no .NET 10, com camadas Domain, Application, Infrastructure e API. O catálogo público e o catálogo sintético são JSONs versionados separados; não há banco de dados. A interface usa Angular 22. Leaflet 1.9.4 apresenta os tiles do OpenStreetMap. A solução é publicada em containers Docker na VPS HostGator, com Nginx e Caddy. A lista de dependências diretas está declarada nos arquivos de projeto e lockfiles, e resumida abaixo.
 
-Em 19/12/2026, o responsável confirmou build .NET sem avisos, 98 testes .NET aprovados, build Angular e 19 testes de frontend aprovados. Após o deploy, `/health` respondeu HTTP 200, a API pública retornou os cinco registros e o favicon SVG foi verificado por HTTP 200.
+Em 20/12/2026, o responsável confirmou `dotnet build Amparo.sln` concluído com sucesso e `dotnet test Amparo.sln --no-build` com 106 testes aprovados e zero falhas. Também confirmou `npm.cmd run build` e `npm.cmd test -- --watch=false`, com build concluído e 19 testes aprovados; o build emitiu aviso CommonJS do Leaflet. Na conferência local pelo navegador, a nota de privacidade apareceu antes da jornada e uma consulta de Rio de Janeiro + Apoio jurídico retornou cinco instituições, com uma categoria coberta na primeira alternativa. Após o deploy anterior, `/health` respondeu HTTP 200, a API pública retornou os cinco registros e o favicon SVG foi verificado por HTTP 200. Builds e testes foram executados pelo responsável, não pelo Codex.
 
-**Limitações atuais:** o catálogo público reúne cinco instituições; somente o NUDEM possui coordenada geográfica validada, e a localização não confirma a porta de entrada. Horário e disponibilidade não são publicados; não há cadastro de usuárias, denúncias, chat, despacho, GPS, aconselhamento de risco, candidatura, adesão real de apoiadores ou garantia de segurança. A avaliação completa de acessibilidade, revisão dos logs da hospedagem e validação institucional do catálogo continuam pendentes.
+**Limitações atuais:** o catálogo público reúne cinco instituições; somente o NUDEM possui coordenada geográfica validada, e a localização não confirma a porta de entrada. Horário e disponibilidade não são publicados; não há cadastro de usuárias, denúncias, chat, despacho, GPS, aconselhamento de risco, candidatura, adesão real de apoiadores ou garantia de segurança. A interface informa que não é possível prometer sigilo e que os logs técnicos da hospedagem ainda não foram revisados. A avaliação completa de acessibilidade e a validação institucional do catálogo também continuam pendentes.
 
-## 4. Faça o pitch do seu projeto
+## 4. Apresentação do projeto
 
-### Roteiro para vídeo de até 90 segundos
-
-Uma mulher não deveria precisar contar sua história várias vezes só para descobrir onde buscar apoio. O AMPARO organiza uma busca por município e tipo de apoio, combina serviços do catálogo e mostra suas lacunas. A primeira versão apresenta os canais oficiais 190 e 180, cinco serviços institucionais do Rio e um mapa opcional com lista textual. Para demonstrar a Rede e oportunidades de autonomia sem expor ninguém, usamos somente modelos fictícios: não há atendimento, contato ou candidatura real. O AMPARO não recebe pedidos de socorro, não promete vagas e não escolhe pela mulher; oferece informações para que ela avalie como seguir. O próximo passo é validar acessibilidade e ampliar o catálogo com fontes institucionais verificadas. AMPARO: nenhuma mulher precisa enfrentar a violência sozinha.
-
-**Situação:** roteiro preparado; vídeo ainda não gravado. Para o formato descritivo, as capturas abaixo foram feitas na versão publicada em 20/12/2026. O mapa foi carregado com autorização, após o aviso de que o OpenStreetMap recebe o IP e a origem do site.
-
-### Capturas para a descrição completa
-
-- [x] Tela inicial publicada com canais oficiais e busca.
-
-![Versão publicada: início, canais oficiais e busca](imagens/01-inicio-producao.jpg)
-
-- [x] Consulta pública do Rio de Janeiro, com marcador do NUDEM, fonte da geocodificação e atribuição visíveis no mapa publicado.
-
-![Versão publicada: resultado do catálogo e mapa do NUDEM](imagens/03-mapa-producao.jpg)
-
-- [x] Demonstração da Rede publicada com rótulo fictício, modelos fechados e isolamento de sessão.
-
-![Versão publicada: Amparo Rede demonstrativo](imagens/02-rede-producao.jpg)
+A opção escolhida para a submissão é a **descrição completa com prints**, sem vídeo ou pitch falado. A apresentação está em [docs/apresentacao.md](apresentacao.md) e inclui a proposta, o funcionamento, os limites, as fontes e capturas da versão publicada.
 
 ## Bibliografia
 

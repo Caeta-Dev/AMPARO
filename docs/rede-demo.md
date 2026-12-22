@@ -4,6 +4,8 @@ Sandbox da Rede usa três modelos sintéticos fixos e sem campos livres. As subm
 
 Rotas demonstrativas: `GET /api/demo/network`, `POST /api/demo/network/submissions` com somente `templateId`, e `POST /api/demo/network/submissions/{id}/decision` com somente `decision` (`Approved`, `Rejected` ou `Suspended`). A decisão só se aplica a registro pendente da mesma sessão. O limite atual é de três submissões por sessão. Dados sempre incluem `isSynthetic` e rótulo fictício.
 
+**Ressalva da RN-09:** no MVP, a mesma sessão que submeteu o modelo também pode aprová-lo, rejeitá-lo ou suspendê-lo. Outra sessão não pode decidir o registro. Isso é uma simplificação deliberada da demonstração sintética, não uma fila com moderação independente e não atende à regra original de impedir autoaprovação. Não há apoiadores reais nem publicação externa.
+
 O estado em memória desaparece quando o processo reinicia. Sessões expiradas podem continuar ocupando memória até reinício; esta primeira fatia é apropriada somente ao protótipo de baixo volume. Não há cadastro de apoiadores reais, contato, chat, localização, casos ou atendimento.
 
 Validação manual apresentada pelo responsável em Windows PowerShell 5.1: duas `WebRequestSession` independentes foram criadas; uma submissão em A gerou estado `Pending`; a tentativa de aprová-la pela sessão B respondeu HTTP 409; a leitura seguinte mostrou o registro ainda `Pending` em A e nenhum registro em B. Isso confirma o isolamento entre as duas sessões nesse processo local.

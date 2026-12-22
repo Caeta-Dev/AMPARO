@@ -4,7 +4,7 @@
 
 O frontend foi gerado em `src/frontend` e o `package.json` contém Angular 22. Foram conferidas localmente as versões Node 26.15.0 e npm 11.21.3. Node 26 está na faixa compatível com Angular 22, conforme a [tabela oficial](https://angular.dev/reference/versions).
 
-A instalação das dependências foi confirmada pelo responsável. A primeira interface está implementada, com build de produção e 18 testes aprovados na execução mais recente apresentada pelo responsável, além da revisão parcial no navegador registrada abaixo. A conclusão da avaliação visual e de acessibilidade permanece pendente. Nenhuma dependência adicional foi instalada pelo Codex.
+A instalação das dependências foi confirmada pelo responsável. A interface está implementada, com build de produção e 19 testes aprovados na execução mais recente apresentada pelo responsável, além da revisão parcial no navegador registrada abaixo. A conclusão da avaliação visual e de acessibilidade permanece pendente. Nenhuma dependência adicional foi instalada pelo Codex.
 
 ## Preparação
 
@@ -112,7 +112,7 @@ Foram adicionados testes de regressão para orientação contextual, associaçõ
 
 Na página local já iniciada pelo responsável, o Codex confirmou que selecionar Rio sem categoria pede apenas o tipo de apoio. Após selecionar jurídico, a orientação mudou para “1 tipo de apoio selecionado. Você já pode consultar.”. O link de resultado foi ativado com Enter e o foco passou para a seção de resultados. Alterar a seleção exibiu “Seleção alterada” na região de status e removeu o link do resultado anterior. Essas observações são verificações pontuais de navegador e não certificam conformidade WCAG nem substituem teste com leitor de tela.
 
-Build e testes deste ajuste foram executados pelo responsável com `npm run build` e `npm test -- --watch=false`, a partir de `src/frontend`. Não foram executadas operações de Git pelo Codex ou mudanças no backend.
+Em 20/12/2026, o responsável confirmou `npm.cmd run build` concluído com sucesso e `npm.cmd test -- --watch=false` com 19 testes aprovados. O build emitiu somente o aviso de que Leaflet é CommonJS e pode causar optimization bailouts. O aviso de orçamento CSS não apareceu. O responsável também iniciou a aplicação local; o Codex confirmou no navegador a nota de privacidade, carregamento de catálogo e oportunidades e uma busca por Rio de Janeiro + Apoio jurídico, com cinco instituições e cobertura de uma categoria na primeira alternativa. O mapa não foi carregado nessa conferência. Zoom de 200%, contraste medido e leitor de tela permanecem sem avaliação.
 
 ## Evidências de build e testes
 
@@ -129,6 +129,10 @@ O responsável compartilhou a saída dos comandos após os ajustes de acessibili
 | Isolamento e falhas | Testes aprovados para troca de modo, resposta incompatível, cancelamento, erro de rede e recuperação |
 
 Os tempos descrevem somente essa execução local. Os testes usam HTTP simulado e DOM emulado, sem comprovar conformidade WCAG ou comportamento em todas as tecnologias assistivas. Teste com leitor de tela, zoom de 200%, contraste medido, verificação completa por teclado e publicação permanecem pendentes.
+
+## Aviso de privacidade no início da jornada
+
+Após o retorno de uma leitora, foi incluído antes do conteúdo principal um aviso visível: a consulta não pede cadastro, nome ou relato; o AMPARO não promete sigilo porque logs técnicos da hospedagem ainda não foram revisados e aparelho/rede podem registrar acessos; o mapa é opcional e o OpenStreetMap recebe IP e origem quando os tiles são carregados. O aviso não solicita nem coleta informações pessoais. A alteração aguarda build, testes e conferência visual do responsável.
 
 ## Acesso opcional ao mapa por endereço
 
