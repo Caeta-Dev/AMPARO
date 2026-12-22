@@ -10,7 +10,7 @@ Encaminho meu projeto para o Hackathon de Natal 2026.
 
 PARTICIPANTE
 Nome: Caetano
-E-mail utilizado na inscrição: [preencher com o e-mail da inscrição]
+E-mail utilizado na inscrição: eucaeetano@gmail.com
 Área de atuação: Desenvolvimento full stack
 Perfil para divulgação em caso de premiação: https://github.com/J-Caeta
 
@@ -31,7 +31,7 @@ Aplicação ou site na HostGator: https://amparo.dev.br
 Instruções de acesso: Abra o endereço da aplicação em um navegador atualizado. O protótipo é independente e não realiza atendimento real.
 Configuração e variáveis de ambiente: https://github.com/Caeta-Dev/AMPARO/blob/main/docs/deploy-amparo.md
 
-Observação sobre o domínio: configuramos recentemente amparo.dev.br no Registro.br. A propagação do DNS demorou; durante a configuração e validação usamos temporariamente https://amparo.143-95-2-226.sslip.io. Em 22/12/2026, a VPS respondeu com HTTP 200 em https://amparo.dev.br/health e entregou a página da aplicação. Caso o domínio próprio ainda não esteja resolvendo para algum avaliador por cache ou propagação, o endereço provisório continua disponível como alternativa.
+Observação sobre o domínio: configuramos recentemente amparo.dev.br no Registro.br. A propagação do DNS demorou; durante a configuração e validação usamos temporariamente https://amparo.143-95-2-226.sslip.io. A propagação já foi confirmada e o domínio próprio está acessível em https://amparo.dev.br. Em 22/12/2026, a VPS respondeu com HTTP 200 em https://amparo.dev.br/health e entregou a página da aplicação. O endereço provisório permanece disponível como alternativa.
 
 MATERIAIS COMPLEMENTARES — OPCIONAIS
 Slides: Não incluído
