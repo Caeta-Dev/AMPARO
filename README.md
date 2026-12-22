@@ -7,7 +7,7 @@
 - Participante: Caetano
 - Área de atuação: desenvolvimento full stack
 - Formato: aplicação web
-- Pitch: descritivo no documento complementar
+- Apresentação: [descrição completa com prints](docs/apresentacao.md)
 - Perfil para divulgação em caso de premiação: [GitHub @J-Caeta](https://github.com/J-Caeta)
 
 ## Sobre o projeto
@@ -18,9 +18,9 @@ O AMPARO não é um serviço de emergência nem realiza atendimento, denúncias,
 
 ## Acesso à entrega
 
-- Aplicação publicada na HostGator: [amparo.143-95-2-226.sslip.io](https://amparo.143-95-2-226.sslip.io/)
+- Aplicação publicada na HostGator: [amparo.dev.br](https://amparo.dev.br/)
+- Endereço provisório: [amparo.143-95-2-226.sslip.io](https://amparo.143-95-2-226.sslip.io/)
 - Código-fonte: este repositório
-- Endereço temporário de demonstração.
 
 ## Versão entregue
 
@@ -103,14 +103,14 @@ Este repositório também conserva o DeployLab, iniciado em 14/12/2026 como uma 
 
 ## Documentação complementar
 
-Consulte [docs/perguntas-projeto.md](docs/perguntas-projeto.md) para as quatro respostas obrigatórias, roteiro de pitch e bibliografia. A declaração de bibliotecas, templates e uso de IA está no fim desse documento.
+Consulte [docs/apresentacao.md](docs/apresentacao.md) para a descrição completa do projeto com prints, escolhida no lugar do vídeo de pitch. [docs/perguntas-projeto.md](docs/perguntas-projeto.md) contém as quatro respostas obrigatórias e a bibliografia. O [rascunho do e-mail de submissão](docs/email-submissao.md) registra os links e a observação sobre a propagação do domínio. A declaração de bibliotecas, templates e uso de IA está no fim das respostas.
 
 Outras referências: [catálogo e mapa](docs/catalogo-inicial.md), [motor de cobertura](docs/motor-cobertura.md), [frontend](docs/frontend.md), [Amparo Rede](docs/rede-demo.md) e [deploy](docs/deploy-amparo.md).
 
 ## Limitações e próximos passos
 
 - Catálogo inicial pequeno, sujeito a curadoria e confirmação institucional contínuas.
-- O endereço temporário usa DNS sslip.io.
+- O domínio próprio `amparo.dev.br` foi configurado; o endereço sslip.io permanece como alternativa provisória durante a propagação de DNS.
 - Revisão completa de acessibilidade ainda pendente.
 - O provedor externo de mapa recebe IP e origem quando a visitante pede o carregamento dos tiles.
 - O health check confirma que a API está executando; não verifica catálogo, banco ou serviços externos.
@@ -119,4 +119,4 @@ Outras referências: [catálogo e mapa](docs/catalogo-inicial.md), [motor de cob
 
 ## Materiais complementares
 
-O pitch descritivo, as três capturas atuais da versão publicada e a bibliografia estão em [docs/perguntas-projeto.md](docs/perguntas-projeto.md).
+A apresentação descritiva e as três capturas da versão publicada estão em [docs/apresentacao.md](docs/apresentacao.md). As quatro respostas e a bibliografia estão em [docs/perguntas-projeto.md](docs/perguntas-projeto.md).
